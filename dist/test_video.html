@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#111;color:#fff;font-family:sans-serif;padding:20px;">
+  <h1>Video Diagnosis</h1>
+  <div style="display:flex;gap:20px;">
+    <div>
+      <h3>fleet-tracker-highway.mp4 (24 MB)</h3>
+      <video id="v1" src="/videos/fleet-tracker-highway.mp4" controls autoplay muted playsinline style="width:480px;height:270px;background:#000;"></video>
+      <div id="info1" style="font-family:monospace;margin-top:10px;"></div>
+    </div>
+    <div>
+      <h3>hero-video.mp4 (11 MB)</h3>
+      <video id="v2" src="/videos/hero-video.mp4" controls autoplay muted playsinline style="width:480px;height:270px;background:#000;"></video>
+      <div id="info2" style="font-family:monospace;margin-top:10px;"></div>
+    </div>
+    <div>
+      <h3>fleet-highway.mp4 (8 MB)</h3>
+      <video id="v3" src="/videos/fleet-highway.mp4" controls autoplay muted playsinline style="width:480px;height:270px;background:#000;"></video>
+      <div id="info3" style="font-family:monospace;margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <script>
+    function track(id, infoId) {
+      const v = document.getElementById(id);
+      const info = document.getElementById(infoId);
+      setInterval(() => {
+        const err = v.error ? (v.error.code + ' ' + v.error.message) : 'none';
+        info.innerHTML = 'paused: ' + v.paused + '<br>time: ' + v.currentTime.toFixed(2) + 's / ' + v.duration + 's<br>ready: ' + v.readyState + '<br>network: ' + v.networkState + '<br>dim: ' + v.videoWidth + 'x' + v.videoHeight + '<br>error: ' + err;
+      }, 500);
+    }
+    track('v1', 'info1');
+    track('v2', 'info2');
+    track('v3', 'info3');
+  </script>
+</body>
+</html>
