@@ -361,6 +361,15 @@ export default function Blog() {
               </div>
             </section>
 
+            {/* The ESSPL Blog Banner */}
+            <section className="w-full overflow-hidden" aria-label="The ESSPL Blog">
+              <img
+                src="./img/banner3.png"
+                alt="The ESSPL Blog — Ideas for creative people"
+                style={{ width: '100%', height: 'auto', display: 'block' }}
+              />
+            </section>
+
             {/* Featured Story */}
             <section className="j-feature" aria-labelledby="j-feature-title">
               <Link to={'/blog/' + journalStories[0].slug} className="j-feature-link">
@@ -519,7 +528,7 @@ export default function Blog() {
       <section className="bg-[#12161f] text-slate-100 py-16 px-6 sm:px-12 border-t border-white/10">
         <div className="max-w-[1360px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div>
-            <span className="text-[11px] font-mono font-semibold tracking-widest text-sky-400 uppercase block mb-3">
+            <span className="text-[11px] font-bold tracking-[0.14em] text-sky-400 uppercase block mb-3">
               LET’S START SOMETHING
             </span>
             <h3 className="text-2xl sm:text-4xl font-display font-medium tracking-tight text-white leading-tight">

@@ -414,7 +414,7 @@ export default function HeaderSearch({ open, onClose }) {
                           }`}
                         >
                           <div className="min-w-0 pr-4">
-                            <span className="block text-[14.5px] font-medium text-slate-900 group-hover:text-blue-600 transition-colors leading-snug font-mono text-[13.5px]">
+                            <span className="block text-[14px] font-medium text-slate-900 group-hover:text-blue-600 transition-colors leading-snug">
                               {item.title}
                             </span>
                             <span className="block text-[12.5px] text-slate-500 font-normal leading-normal mt-0.5 line-clamp-1">

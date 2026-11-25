@@ -44,7 +44,7 @@ function Timeline() {
       {TIMELINE.map(([yr, t, d]) => (
         <div key={yr} className="tl-item relative pb-10 last:pb-0">
           <span className="absolute -left-[37px] top-1.5 w-[15px] h-[15px] rounded-full bg-white border-[3.5px] border-electric shadow" />
-          <div className="font-mono font-bold text-electric text-[13.5px]">{yr}</div>
+          <div className="font-display font-bold text-electric text-[16px] tracking-tight">{yr}</div>
           <h3 className="font-display font-bold text-ink text-[18px] mt-1 mb-1.5">{t}</h3>
           <p className="text-mute text-[14.5px] m-0">{d}</p>
         </div>
@@ -109,12 +109,11 @@ export default function About() {
           <div className="lg:sticky lg:top-28">
             <Reveal>
               <ParallaxImage src="./img/office-team.jpg" alt="ESSPL engineering team, Karachi HQ" className="rounded-[20px] shadow-[0_18px_50px_-12px_rgba(15,23,42,0.2)] aspect-[4/4.4]" />
-              <p className="font-mono text-[12px] text-mute mt-3">ESSPL engineering team · Karachi HQ</p>
+              <p className="text-[12px] text-mute mt-3 font-medium">ESSPL engineering team · Karachi HQ</p>
             </Reveal>
-            <Reveal delay={0.1} className="mt-6 bg-navy text-white rounded-2xl p-8 relative overflow-hidden">
-              <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full" style={{ background: 'radial-gradient(circle,rgba(29,78,216,.25),transparent 70%)' }} />
-              <p className="relative font-display text-[19px] leading-relaxed text-slate-200">“We own the outcome end-to-end — the survey, the hardware, the monitoring, the 3 AM call. That is what a security partner is.”</p>
-              <p className="relative text-slate-500 text-[13px] mt-4 font-semibold">— Leadership, ESSPL</p>
+            <Reveal delay={0.1} className="mt-6 bg-navy text-white rounded-2xl p-8">
+              <p className="font-display text-[19px] leading-relaxed text-slate-200">“We own the outcome end-to-end — the survey, the hardware, the monitoring, the 3 AM call. That is what a security partner is.”</p>
+              <p className="text-slate-400 text-[13px] mt-4 font-semibold">— Leadership, ESSPL</p>
             </Reveal>
           </div>
         </div>
@@ -137,13 +136,13 @@ export default function About() {
                       )}
                     </div>
                     <h3 className="font-display font-bold text-ink text-[18px] mb-1">{leader.name}</h3>
-                    <div className="text-electric font-mono text-[12px] font-bold uppercase tracking-wider mb-3">
+                    <div className="text-electric text-[12px] font-bold uppercase tracking-wider mb-3">
                       {leader.role} {leader.designation ? `· ${leader.designation}` : ''}
                     </div>
                     <p className="text-slate-600 text-[14px] leading-relaxed mb-4">{leader.bio}</p>
                   </div>
                   {leader.email && (
-                    <div className="pt-3 border-t border-line text-[12.5px] text-mute font-mono">
+                    <div className="pt-3 border-t border-line text-[13px] text-mute font-medium">
                       {leader.email}
                     </div>
                   )}

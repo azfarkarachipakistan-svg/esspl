@@ -102,8 +102,8 @@ export default function Marquee() {
                 {item.name}
               </span>
 
-              {/* Technical Spec Badge */}
-              <span className="hidden sm:inline-flex font-mono text-[11px] md:text-[13px] text-white/50 border border-white/15 bg-white/[0.04] px-3 py-1 rounded-full uppercase tracking-wider font-semibold group-hover:border-[#38BDF8]/40 group-hover:text-white transition-all">
+              {/* Spec Tag */}
+              <span className="hidden sm:inline-flex text-[12px] md:text-[13px] text-white/50 uppercase tracking-wider font-semibold group-hover:text-[#38BDF8] transition-colors">
                 {item.tag}
               </span>
             </Link>
@@ -123,8 +123,8 @@ export default function Marquee() {
                 {item.name}
               </span>
 
-              {/* Technical Spec Badge */}
-              <span className="hidden sm:inline-flex font-mono text-[11px] md:text-[13px] text-white/50 border border-white/15 bg-white/[0.04] px-3 py-1 rounded-full uppercase tracking-wider font-semibold group-hover:border-[#38BDF8]/40 group-hover:text-white transition-all">
+              {/* Spec Tag */}
+              <span className="hidden sm:inline-flex text-[12px] md:text-[13px] text-white/50 uppercase tracking-wider font-semibold group-hover:text-[#38BDF8] transition-colors">
                 {item.tag}
               </span>
             </Link>

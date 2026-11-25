@@ -1,4 +1,4 @@
-import { useRef, useLayoutEffect } from 'react'
+import { useRef, useEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -7,52 +7,70 @@ gsap.registerPlugin(ScrollTrigger)
 export default function ESSTrackVideoScrub() {
   const containerRef = useRef(null)
   const videoRef = useRef(null)
-  const barRef = useRef(null)
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const video = videoRef.current
     const container = containerRef.current
     if (!video || !container) return
 
-    video.play().catch(() => {})
+    video.muted = true
+    video.defaultMuted = true
 
+    const playVideo = () => {
+      const p = video.play()
+      if (p !== undefined) p.catch(() => {})
+    }
+    playVideo()
+
+    // Resume playback if suspended or user interacts
+    const handleInteract = () => {
+      if (video.paused) playVideo()
+    }
+    const handleVisibility = () => {
+      if (!document.hidden && video.paused) playVideo()
+    }
+
+    window.addEventListener('click', handleInteract, { once: true })
+    window.addEventListener('touchstart', handleInteract, { once: true })
+    document.addEventListener('visibilitychange', handleVisibility)
+
+    // Subtle GPU camera scale on scroll - does NOT scrub video currentTime so playback stays 100% fluid
     const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: container,
-        start: 'top top',
-        end: '+=150%',
-        pin: true,
-        scrub: true,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          if (barRef.current) {
-            barRef.current.style.transform = `scaleX(${self.progress})`
-          }
-          if (video && video.duration) {
-            video.currentTime = self.progress * video.duration
-          }
-        },
-      })
+      gsap.fromTo(
+        video,
+        { scale: 1.06 },
+        {
+          scale: 1.0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: container,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.3,
+          },
+        }
+      )
     }, container)
 
-    return () => ctx.revert()
+    return () => {
+      ctx.revert()
+      window.removeEventListener('click', handleInteract)
+      window.removeEventListener('touchstart', handleInteract)
+      document.removeEventListener('visibilitychange', handleVisibility)
+    }
   }, [])
 
   return (
-    <section ref={containerRef} className="relative bg-[#E2E8F0] w-full h-screen overflow-hidden">
+    <section ref={containerRef} className="relative bg-[#EAE0D2] w-full h-[70vh] md:h-screen min-h-[500px] overflow-hidden">
       <div className="relative w-full h-full overflow-hidden flex items-center justify-center">
-        {/* Full-bleed video fitted 100% to screen */}
+        {/* Full-bleed video running smoothly and continuously with GPU hardware acceleration */}
         <video
           ref={videoRef}
           src="./videos/media-generation-fleet-tracking.mp4"
-          className="w-full h-full object-cover will-change-transform"
+          className="w-full h-full object-cover will-change-transform pointer-events-none"
           style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            objectPosition: 'center',
-            display: 'block'
+            transform: 'translate3d(0, 0, 0)',
+            backfaceVisibility: 'hidden',
           }}
           autoPlay
           loop
@@ -62,22 +80,13 @@ export default function ESSTrackVideoScrub() {
           aria-hidden="true"
         />
 
-        {/* Full Equal Light Grey Overlay */}
+        {/* Soft Warm Tan Overlay for Visual Balance */}
         <div
           className="absolute inset-0 pointer-events-none z-10"
           style={{
-            backgroundColor: 'rgba(226, 232, 240, 0.40)',
+            backgroundColor: 'rgba(234, 224, 210, 0.24)',
           }}
         />
-
-        {/* Minimal hairline scroll progress indicator at top edge */}
-        <div className="absolute top-0 left-0 right-0 h-[3px] bg-slate-200 z-20 pointer-events-none">
-          <div
-            ref={barRef}
-            className="h-full w-full bg-blue-600 origin-left transition-transform duration-75"
-            style={{ transform: 'scaleX(0)' }}
-          />
-        </div>
       </div>
     </section>
   )

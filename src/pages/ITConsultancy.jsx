@@ -18,7 +18,7 @@ const DISCIPLINES = [
       '24/7 Network Operations Center (NOC) monitoring & proactive issue resolution',
       'On-site field engineer dispatch across Karachi, Lahore, and Islamabad',
       'Structured annual maintenance contracts (AMC) for servers, routers, and endpoints',
-      'Unified helpdesk ticketing with defined SLA escalation tiers (<15 min first response)',
+      'Single helpdesk ticketing queue with defined SLA escalation tiers (<15 min first response)',
       'Enterprise firewall configuration, VPN gateways, and employee access policies',
     ],
   },
@@ -57,7 +57,7 @@ const DISCIPLINES = [
     tag: 'Cloud & Hosting',
     summary: 'Utility-grade cloud deployments and hybrid on-premises server virtualization. We engineer resilient hosting environments that eliminate single points of failure.',
     deliverables: [
-      'Hybrid cloud architecture: Seamlessly bridging local on-premises hardware with cloud instances',
+      'Hybrid cloud architecture: Connecting local on-premises hardware directly with cloud instances',
       'Server virtualization using VMware, Proxmox, and Hyper-V to maximize hardware utilization',
       'Automated off-site encrypted backup pipelines with tested disaster recovery runbooks',
       'Hardened Linux and Windows Server environments meeting SECP data governance standards',
@@ -149,7 +149,7 @@ export default function ITConsultancy() {
           <div className="relative">
             <Reveal>
               <ParallaxImage src="./img/it-office.jpg" alt="ESSPL IT operations engineering team" className="rounded-2xl shadow-[0_18px_50px_-12px_rgba(15,23,42,0.18)] aspect-[4/3]" />
-              <div className="mt-4 flex items-center justify-between text-[12px] font-mono text-mute px-1">
+              <div className="mt-4 flex items-center justify-between text-[12.5px] font-medium text-mute px-1">
                 <span>ESSPL Systems Integration Lab</span>
                 <span>Karachi HQ</span>
               </div>
@@ -170,8 +170,8 @@ export default function ITConsultancy() {
             {DISCIPLINES.map((d, i) => (
               <Reveal key={d.id} delay={i * 0.06} className="bg-white border border-line rounded-2xl p-8 flex flex-col shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_50px_-12px_rgba(15,23,42,0.14)] hover:-translate-y-1 transition-all duration-300">
                 <div className="flex items-center justify-between mb-4">
-                  <span className="font-mono font-bold text-electric text-[13px]">{d.num}</span>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-mute bg-paper border border-line px-3 py-1 rounded-full">{d.tag}</span>
+                  <span className="font-display font-bold text-electric text-[16px] tracking-tight">{d.num}</span>
+                  <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-slate-400">{d.tag}</span>
                 </div>
                 <h3 className="font-display font-bold text-ink text-[19px] leading-snug mb-3">{d.title}</h3>
                 <p className="text-mute text-[14px] leading-relaxed mb-6">{d.summary}</p>
@@ -200,7 +200,7 @@ export default function ITConsultancy() {
           <SectionHead
             eyebrow="Technology Foundation"
             title="Standards-based enterprise toolchain"
-            lede="We build on proven, battle-tested open standards and enterprise vendors—never vendor-locked black boxes."
+            lede="We build on proven, battle-tested open standards and enterprise vendors without vendor-locked black boxes."
           />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {STACK.map(col => (
@@ -208,7 +208,7 @@ export default function ITConsultancy() {
                 <h4 className="font-display font-bold text-ink text-[16px] mb-4 pb-3 border-b border-line">{col.cat}</h4>
                 <ul className="space-y-2.5">
                   {col.items.map(it => (
-                    <li key={it} className="font-mono text-[13.5px] text-slate-700 flex items-center gap-2">
+                    <li key={it} className="text-[13.5px] text-slate-700 font-medium flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-electric" />
                       {it}
                     </li>
@@ -232,7 +232,7 @@ export default function ITConsultancy() {
               <p className="text-slate-400 text-[15px] leading-relaxed mb-6">
                 Connect directly with our Karachi systems architects. We survey existing environments, define technical deliverables, and provide formal quotation documents.
               </p>
-              <div className="border-t border-white/10 pt-6 space-y-3 font-mono text-[13.5px] text-slate-300">
+              <div className="border-t border-white/10 pt-6 space-y-3 font-display font-medium text-[14px] text-slate-300">
                 <p>Telephone: <a href="tel:+922134330887" className="text-white hover:text-electric transition-colors">+92 21 34330887-9</a></p>
                 <p>Email: <a href={`mailto:${CORP.emails.info}`} className="text-white hover:text-electric transition-colors">{CORP.emails.info}</a></p>
                 <p>Office: Suite 201, Kawish Crown, PECHS, Karachi</p>

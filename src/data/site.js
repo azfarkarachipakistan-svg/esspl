@@ -106,28 +106,53 @@ export const NAV = [
 
 export const PRODUCTS = [
   { cat: 'cams', catLabel: 'CCTV Cameras', brand: 'Dahua', model: 'DH-IPC-HFW1230S', name: '2MP IR Bullet Network Camera',
+    img: './img/products/bullet-camera.jpg',
     specs: ['2MP 1/2.8" CMOS · 1920×1080 @25fps', '2.8mm fixed lens · 30m Smart IR', 'IP67 weatherproof · PoE 802.3af', 'H.265 · ONVIF Profile S'] },
   { cat: 'cams', catLabel: 'CCTV Cameras', brand: 'Dahua', model: 'DH-IPC-HFW1431S', name: '4MP IR Bullet Network Camera',
+    img: './img/products/bullet-camera.jpg',
     specs: ['4MP · 2560×1440 @20fps', '2.8mm lens · 30m IR range', 'IP67 · PoE', 'H.265 triple-stream'] },
   { cat: 'cams', catLabel: 'CCTV Cameras', brand: 'Dahua', model: 'DH-IPC-HFW1531S', name: '5MP IR Bullet Network Camera',
+    img: './img/products/bullet-camera.jpg',
     specs: ['5MP · 2880×1620 resolution', '2.8mm lens · 30m IR', 'IP67 weatherproof', 'PoE · ROI encoding'] },
   { cat: 'cams', catLabel: 'CCTV Cameras', brand: 'Dahua', model: 'DH-IPC-HDBW1230E-S', name: '2MP Vandal-Proof Dome Camera',
+    img: './img/products/dome-camera.jpg',
     specs: ['IK10 vandal resistance · IP67', '2.8mm fixed lens · 30m IR', '2MP @25fps · PoE', 'Ideal for lobbies & retail'] },
   { cat: 'recorders', catLabel: 'NVR / XVR', brand: 'Dahua', model: 'DH-XVR1A04', name: '4-Channel Penta-brid XVR',
+    img: './img/products/nvr-recorder.jpg',
     specs: ['4ch analog + 1ch IP', 'H.265 dual-stream', '1× SATA HDD bay', 'HDMI / VGA output'] },
   { cat: 'recorders', catLabel: 'NVR / XVR', brand: 'Dahua', model: 'DHI-NVR2104HS-P-4KS2', name: '4K Compact PoE NVR',
+    img: './img/products/nvr-recorder.jpg',
     specs: ['4ch built-in PoE', '4K decoding · H.265', '1× HDD bay', 'Plug-and-play IP setup'] },
   { cat: 'network', catLabel: 'PoE Switches', brand: 'Dahua', model: 'DH-SG1005D', name: '5-Port Gigabit Desktop Switch',
+    img: './img/products/poe-switch.jpg',
     specs: ['5× 10/100/1000 Mbps', 'Plug-and-play · metal housing', 'Desktop / wall mount', 'For small NVR setups'] },
   { cat: 'network', catLabel: 'PoE Switches', brand: 'Dahua', model: 'DH-PFS3106-4P-60', name: '4-Port Long-Distance PoE Switch',
+    img: './img/products/poe-switch.jpg',
     specs: ['4× PoE + 2× uplink', '60W total PoE budget', '250m long-distance mode', 'CCTV-optimized QoS'] },
   { cat: 'access', catLabel: 'Biometrics & Access', brand: 'ZKTeco', model: 'uFace302', name: 'Multi-Biometric Time & Access Terminal',
+    img: './img/products/biometric-terminal.jpg',
     specs: ['Face + fingerprint + RFID card', '<1s verification · 3,000 faces', 'TCP/IP · USB · Wi-Fi', 'Attendance + door access'] },
   { cat: 'screening', catLabel: 'Screening & Gates', brand: 'ESS', model: 'ESF-500', name: 'Multi-Zone Walk-Through Gate',
+    img: './img/products/walkthrough-gate.jpg',
     specs: ['6–33 overlapping detection zones', 'Audible + LED zone alarms', 'Per-zone sensitivity presets', '~60 persons/min throughput'] },
   { cat: 'screening', catLabel: 'Screening & Gates', brand: 'Garrett-class', model: 'MD-3003B1', name: 'Super Scanner Handheld Wand',
+    img: './img/products/handheld-wand.jpg',
     specs: ['High-sensitivity metal detection', 'Audio + vibration + LED alert', 'Rechargeable · holster included', 'Event & gate secondary screening'] },
 ];
+
+export function getProductImage(p) {
+  if (p?.img) return p.img
+  if (p?.image_url) return p.image_url
+  const text = `${p?.model || ''} ${p?.name || ''} ${p?.cat || ''}`.toLowerCase()
+  if (text.includes('dome') || text.includes('hdbw')) return './img/products/dome-camera.jpg'
+  if (text.includes('cams') || text.includes('camera') || text.includes('ipc')) return './img/products/bullet-camera.jpg'
+  if (text.includes('recorders') || text.includes('nvr') || text.includes('xvr')) return './img/products/nvr-recorder.jpg'
+  if (text.includes('network') || text.includes('switch') || text.includes('poe')) return './img/products/poe-switch.jpg'
+  if (text.includes('access') || text.includes('uface') || text.includes('biometric')) return './img/products/biometric-terminal.jpg'
+  if (text.includes('wand') || text.includes('3003') || text.includes('handheld')) return './img/products/handheld-wand.jpg'
+  if (text.includes('screening') || text.includes('gate') || text.includes('esf')) return './img/products/walkthrough-gate.jpg'
+  return './img/products/bullet-camera.jpg'
+}
 
 export const TESTIMONIALS = [
   { q: 'We recovered a stolen prime mover within six hours of the alert. The SOC stayed on the line until handover. That is why our entire fleet is on ESS Track.', n: 'Muhammad Khan', r: 'Logistics Director, Karachi freight operator' },

@@ -21,10 +21,8 @@ function ESSTrackCard() {
   return (
     <Reveal className="bg-white border border-slate-200/90 rounded-[22px] shadow-[0_18px_50px_-12px_rgba(15,23,42,0.12)] overflow-hidden flex flex-col">
       <div className="p-8 pb-0">
-        <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
-          <span className="text-[11px] font-mono text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">
-            PTA Licensed · 24/7 SVR
-          </span>
+        <div className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-electric mb-2">
+          PTA Licensed · 24/7 SVR
         </div>
         <h3 className="font-display font-extrabold text-slate-900 text-[24px] mb-1.5 tracking-tight">
           ESS Track Telematics Portal
@@ -159,11 +157,11 @@ function SupportTicketCard() {
   return (
     <Reveal className="bg-white border border-slate-200/90 rounded-[22px] shadow-[0_18px_50px_-12px_rgba(15,23,42,0.12)] overflow-hidden flex flex-col">
       <div className="p-8 pb-0">
-        <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/60">
+        <div className="flex items-center justify-between gap-3 mb-2 flex-wrap">
+          <span className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-amber-700">
             24/7 Technical Operations
           </span>
-          <span className="text-[11px] font-mono text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">
+          <span className="text-[11.5px] font-semibold text-slate-500">
             National NOC Desk
           </span>
         </div>
@@ -206,7 +204,7 @@ function SupportTicketCard() {
           </div>
 
           {statusMsg && (
-            <p className="text-[12.5px] text-slate-700 bg-white border border-slate-200 rounded-lg p-3 m-0 font-mono">
+            <p className="text-[13px] text-slate-700 bg-white border border-slate-200 rounded-lg p-3 m-0 font-medium">
               {statusMsg}
             </p>
           )}
@@ -267,8 +265,7 @@ export default function Portal() {
           {/* Onboarding & Provisioning Banner */}
           <Reveal className="mt-10 bg-white border border-slate-200/90 rounded-2xl p-8 flex flex-col md:flex-row md:items-center gap-6 justify-between shadow-sm">
             <div className="max-w-xl">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-700 uppercase tracking-widest mb-1.5">
-                <span className="w-2 h-2 rounded-full bg-blue-600" />
+              <div className="text-xs font-bold text-blue-700 uppercase tracking-widest mb-1.5">
                 Corporate Client Onboarding
               </div>
               <h3 className="font-display font-bold text-slate-900 text-[20px] mb-1">

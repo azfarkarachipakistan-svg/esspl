@@ -104,14 +104,13 @@ export default function VideoScrubSection() {
         {/* Top Header Bar */}
         <div className="relative z-10 max-w-[1280px] mx-auto px-6 pt-10 w-full flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-electric animate-pulse" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-300 font-mono">
+            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-300">
               Enterprise IT & Software Engineering
             </span>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-wider text-slate-400">
+            <span className="hidden sm:inline text-[11px] font-medium uppercase tracking-wider text-slate-400">
               Scroll to scrub video
             </span>
             <div className="w-24 h-[3px] bg-white/20 rounded-full overflow-hidden">
@@ -121,7 +120,7 @@ export default function VideoScrubSection() {
                 style={{ transform: 'scaleX(0)' }}
               />
             </div>
-            <span className="font-mono text-[11px] text-slate-300 min-w-[28px] text-right">
+            <span className="font-display text-[12px] font-bold text-slate-300 min-w-[28px] text-right">
               {progressVal}%
             </span>
           </div>
@@ -147,7 +146,7 @@ export default function VideoScrubSection() {
             ref={phase2Ref}
             className="absolute max-w-[960px] mx-auto w-full px-6 flex flex-col items-center opacity-0 pointer-events-none"
           >
-            <span className="inline-block text-[11.5px] font-bold tracking-[0.2em] uppercase text-electric mb-3 font-mono">
+            <span className="inline-block text-[11.5px] font-bold tracking-[0.2em] uppercase text-electric mb-3">
               One Unified Practice
             </span>
             <h3 className="font-display font-extrabold text-[clamp(1.9rem,3.8vw,3rem)] text-white tracking-tight leading-tight mb-8">
@@ -166,7 +165,7 @@ export default function VideoScrubSection() {
                   key={num}
                   className="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-3.5 text-left hover:bg-white/15 transition-colors"
                 >
-                  <span className="font-mono text-[10.5px] text-electric font-bold block mb-1">{num}</span>
+                  <span className="font-display text-[15px] text-electric font-bold block mb-1 tracking-tight">{num}</span>
                   <div className="font-display font-bold text-white text-[13.5px] leading-snug">{title}</div>
                   <div className="text-[11.5px] text-slate-400 mt-0.5">{sub}</div>
                 </div>
@@ -186,7 +185,7 @@ export default function VideoScrubSection() {
         </div>
 
         {/* Bottom Footer Cue */}
-        <div className="relative z-10 max-w-[1280px] mx-auto px-6 pb-8 w-full flex items-center justify-between text-[12px] font-mono text-slate-400">
+        <div className="relative z-10 max-w-[1280px] mx-auto px-6 pb-8 w-full flex items-center justify-between text-[12px] text-slate-400 font-medium">
           <span>ESSPL Systems Integration Lab</span>
           <span className="flex items-center gap-1.5">
             <span>Scroll down</span>

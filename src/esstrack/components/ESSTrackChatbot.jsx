@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react'
-import { Bot, MessageSquare, X, Send } from 'lucide-react'
+import { MessageSquare, X, Send, Phone } from 'lucide-react'
 
 export default function ESSTrackChatbot() {
   const [open, setOpen] = useState(false)
   const [faqs, setFaqs] = useState([])
   const [messages, setMessages] = useState([
     {
-      from: 'bot',
-      text: 'Welcome to ESS-TRACK. How can I assist you with vehicle telematics or package pricing today?'
+      from: 'desk',
+      text: 'ESS-Track Karachi Desk. Ask about tracking packages, pricing, engine cut-off, or reach our 24/7 dispatch team directly.'
     }
   ])
   const [input, setInput] = useState('')
@@ -40,24 +40,24 @@ export default function ESSTrackChatbot() {
 
     setTimeout(() => {
       if (match) {
-        setMessages(prev => [...prev, { from: 'bot', text: match.answer }])
+        setMessages(prev => [...prev, { from: 'desk', text: match.answer }])
       } else {
         setMessages(prev => [
           ...prev,
           {
-            from: 'bot',
+            from: 'desk',
             text: "Our 24/7 Control Room engineers are available directly at 021-34330887 or via WhatsApp at +92 334 2011104."
           }
         ])
       }
-    }, 350)
+    }, 150)
   }
 
   const quickPrompts = [
     'What packages do you offer?',
-    'What is the price of Gold package?',
-    'Can I remotely shut down vehicle?',
-    'Is ESS-Track PTA licensed?'
+    'Gold package pricing',
+    'Remote engine shutdown',
+    'PTA licence details'
   ]
 
   return (
@@ -65,24 +65,41 @@ export default function ESSTrackChatbot() {
       <button
         onClick={() => setOpen(!open)}
         className="fixed bottom-6 right-6 z-40 w-13 h-13 rounded-full bg-electric hover:bg-electric-dark text-white shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-105"
-        title="ESS-Track Assistant"
+        title="ESS-Track Dispatch & Quick Help"
+        aria-label="ESS-Track Dispatch & Quick Help"
       >
         {open ? <X size={20} /> : <MessageSquare size={20} />}
       </button>
 
       {open && (
-        <div className="fixed bottom-22 right-6 z-40 w-80 sm:w-90 bg-white rounded-[18px] shadow-2xl border border-line overflow-hidden flex flex-col h-[460px] text-[13px]">
+        <div className="fixed bottom-22 right-6 z-40 w-80 sm:w-96 bg-white rounded-[16px] shadow-2xl border border-line overflow-hidden flex flex-col h-[480px] text-[13px]">
           {/* Header */}
           <div className="bg-white border-b border-line p-4 flex items-center justify-between">
             <div>
-              <h4 className="font-display font-bold text-ink text-[14px]">ESS-Track Support</h4>
-              <span className="text-[11px] text-mute flex items-center gap-1 font-mono">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> 24/7 Live Assistance
+              <h4 className="font-display font-bold text-ink text-[14.5px]">ESS-Track Dispatch Desk</h4>
+              <span className="text-[11.5px] text-mute font-medium block">
+                Karachi Control Room · 24/7 Support
               </span>
             </div>
-            <button onClick={() => setOpen(false)} className="text-mute hover:text-ink">
+            <button onClick={() => setOpen(false)} className="text-mute hover:text-ink p-1" aria-label="Close">
               <X size={16} />
             </button>
+          </div>
+
+          {/* Direct Contact Bar */}
+          <div className="px-4 py-2.5 bg-paper border-b border-line flex items-center justify-between gap-2 text-[12px]">
+            <a href="tel:02134330887" className="inline-flex items-center gap-1.5 font-display font-bold text-ink hover:text-electric transition-colors">
+              <Phone size={13} className="text-electric" />
+              <span>021-34330887</span>
+            </a>
+            <a
+              href="https://wa.me/923342011104"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-display font-bold text-emerald-700 hover:underline"
+            >
+              WhatsApp Dispatch ↗
+            </a>
           </div>
 
           {/* Messages */}
@@ -90,7 +107,7 @@ export default function ESSTrackChatbot() {
             {messages.map((m, idx) => (
               <div key={idx} className={`flex ${m.from === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div
-                  className={`max-w-[85%] p-3 rounded-[12px] leading-relaxed text-[12.5px] ${
+                  className={`max-w-[85%] p-3 rounded-[10px] leading-relaxed text-[12.5px] ${
                     m.from === 'user'
                       ? 'bg-electric text-white'
                       : 'bg-white text-ink2 border border-line shadow-xs'
@@ -102,13 +119,13 @@ export default function ESSTrackChatbot() {
             ))}
           </div>
 
-          {/* Quick Prompts */}
-          <div className="p-2 border-t border-line bg-white flex gap-1.5 overflow-x-auto no-scrollbar">
+          {/* Quick Topics */}
+          <div className="px-3 py-2 border-t border-line bg-white flex gap-2 overflow-x-auto no-scrollbar">
             {quickPrompts.map((p, i) => (
               <button
                 key={i}
                 onClick={() => handleSend(p)}
-                className="px-2.5 py-1 rounded-full bg-paper hover:bg-sky-soft hover:text-electric text-mute text-[11px] font-medium whitespace-nowrap transition-colors border border-line"
+                className="px-2.5 py-1 rounded-[6px] bg-paper hover:bg-sky-soft hover:text-electric text-ink2 text-[11.5px] font-medium whitespace-nowrap transition-colors border border-line"
               >
                 {p}
               </button>
@@ -125,7 +142,7 @@ export default function ESSTrackChatbot() {
           >
             <input
               type="text"
-              placeholder="Ask a question..."
+              placeholder="Search FAQs or ask a question..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
               className="flex-1 px-3 py-2 rounded-lg border border-line text-[12.5px] focus:outline-none focus:border-electric bg-white"
@@ -133,6 +150,7 @@ export default function ESSTrackChatbot() {
             <button
               type="submit"
               className="p-2 rounded-lg bg-electric hover:bg-electric-dark text-white shrink-0"
+              aria-label="Send"
             >
               <Send size={14} />
             </button>

@@ -40,7 +40,7 @@ export default function ESSTrackContact() {
   }
 
   return (
-    <div className="bg-white text-ink2 font-sans selection:bg-electric selection:text-white">
+    <div className="esstrack-theme bg-white text-ink2 font-sans selection:bg-electric selection:text-white">
       <PageHero
         video="./videos/fleet-tracker-highway.mp4"
         crumb="Contact Telematics"
@@ -65,14 +65,14 @@ export default function ESSTrackContact() {
                 <div className="space-y-5 text-[14px]">
                   <div>
                     <span className="text-[11px] font-bold uppercase tracking-wider text-mute block mb-1">Control Room Phones</span>
-                    <a href="tel:02134330887" className="font-mono font-bold text-electric text-[16px] hover:underline">021-34330887</a>
+                    <a href="tel:02134330887" className="font-display font-bold tracking-tight text-electric text-[16px] hover:underline">021-34330887</a>
                     <span className="text-mute mx-2">/</span>
-                    <a href="tel:02134330888" className="font-mono font-bold text-electric text-[16px] hover:underline">021-34330888</a>
+                    <a href="tel:02134330888" className="font-display font-bold tracking-tight text-electric text-[16px] hover:underline">021-34330888</a>
                   </div>
 
                   <div>
                     <span className="text-[11px] font-bold uppercase tracking-wider text-mute block mb-1">WhatsApp Dispatch</span>
-                    <a href="https://wa.me/923342011104" target="_blank" rel="noopener noreferrer" className="font-mono font-bold text-emerald-700 text-[15px] hover:underline">
+                    <a href="https://wa.me/923342011104" target="_blank" rel="noopener noreferrer" className="font-display font-bold tracking-tight text-emerald-700 text-[15px] hover:underline">
                       +92 334 2011104
                     </a>
                   </div>
@@ -141,7 +141,7 @@ export default function ESSTrackContact() {
                         placeholder="0300-1234567"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full p-2.5 rounded-lg border border-line bg-white focus:outline-none focus:border-electric font-mono"
+                        className="w-full p-2.5 rounded-lg border border-line bg-white focus:outline-none focus:border-electric"
                       />
                     </div>
                   </div>

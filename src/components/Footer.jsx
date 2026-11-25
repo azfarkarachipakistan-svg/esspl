@@ -24,9 +24,9 @@ export default function Footer() {
           <div>
             <Logo light />
             <p className="text-[14px] mt-[18px] mb-5 max-w-[300px]">10+ years engineering mission-critical facility safety, enterprise telematics and physical security across Pakistan.</p>
-            <div className="flex gap-2.5 flex-wrap">
-              <span className="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 text-slate-200 rounded-full px-3 py-1.5 text-[11px] font-bold tracking-wide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3 h-3 text-emerald-400">{I.badge}</svg>PTA LICENSED OPERATOR</span>
-              <span className="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 text-slate-200 rounded-full px-3 py-1.5 text-[11px] font-bold tracking-wide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3 h-3 text-emerald-400">{I.shield}</svg>SECP REGISTERED</span>
+            <div className="flex items-center gap-x-5 gap-y-2 flex-wrap text-[11.5px] font-semibold uppercase tracking-[0.1em] text-slate-300">
+              <span className="inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-emerald-400">{I.badge}</svg>PTA Licensed Operator</span>
+              <span className="inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-emerald-400">{I.shield}</svg>SECP Registered</span>
             </div>
             <div className="flex gap-2.5 mt-5">
               <Soc label="Facebook" href={settings?.social_facebook || '#'} d={<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />} />
@@ -60,7 +60,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                 >
                   <span>ESS Track Fleet Login</span>
-                  <span className="text-[10px] text-blue-400 font-mono">↗</span>
+                  <span className="text-[11px] text-blue-400 font-semibold">↗</span>
                 </a>
               </li>
               <li><Link className="hover:text-white transition-colors" to="/portal">Client Portal &amp; Support</Link></li>
@@ -69,7 +69,6 @@ export default function Footer() {
               <li>
                 <Link className="hover:text-blue-400 text-slate-400 transition-colors inline-flex items-center gap-1.5" to="/admin/login">
                   <span>Staff Admin Portal</span>
-                  <span className="font-mono text-[9.5px] bg-blue-500/15 text-blue-400 border border-blue-500/30 px-1 py-0.2 rounded uppercase">Command</span>
                 </Link>
               </li>
             </ul>

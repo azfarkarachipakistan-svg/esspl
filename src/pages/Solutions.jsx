@@ -71,13 +71,13 @@ export default function Solutions() {
     <>
       <PageHero
         video="./videos/engineer-install.mp4" poster="./img/cctv-engineer.jpg"
-        crumb="Solutions" title="Engineered systems for every threat vector."
-        lede="Five disciplines, one accountable team. Surveyed, installed and monitored by ESSPL engineers — backed by the 24/7 Karachi SOC."
+        crumb="Solutions" title="Engineered systems across every operational layer."
+        lede="Five disciplines, one accountable team. Surveyed, installed and monitored by ESSPL engineers, backed by our 24/7 Karachi SOC."
         badges={['PTA Licensed', 'SECP Registered', '24/7 SOC']}
       />
 
       <Split id="physical" img="./img/soc-wall.jpg" eyebrow="Physical security" title={'One engineered\nperimeter.'}
-        copy="Dahua CCTV, intrusion alarms, walk-through screening and guard verification designed as a single system — not a pile of boxes."
+        copy="Dahua CCTV, intrusion alarms, walk-through screening and guard verification designed as a single integrated system."
         checks={['Site survey & camera mapping before anything is specified', 'Dahua IP/analog 2MP–5MP with 4K NVR and structured cabling', 'ESF-500 multi-zone gates + MD-3003B1 handheld screening', 'Electronic guard-tour verification with exception reporting']}
         cta={{ to: '/products', label: 'Browse the hardware' }} />
 
@@ -105,7 +105,7 @@ export default function Solutions() {
                 <div key={s} className="grid md:grid-cols-[1fr_1.6fr_1fr] border-t border-white/10 hover:bg-white/[0.04] transition-colors">
                   <div className="p-5 font-display font-bold text-white text-[15px]">{s}</div>
                   <div className="p-5 text-slate-400 text-[14px]">{d}</div>
-                  <div className="p-5 font-mono text-[13px] text-amber">{std}</div>
+                  <div className="p-5 font-display font-bold text-[13.5px] text-amber">{std}</div>
                 </div>
               ))}
             </div>
@@ -115,7 +115,7 @@ export default function Solutions() {
               <Reveal key={c} delay={i * 0.06} className="bg-white/[0.04] border border-white/10 rounded-2xl p-5">
                 <div className="font-display font-extrabold text-amber text-[22px]">Class {c}</div>
                 <div className="text-slate-300 text-[13px] mt-1">{f}</div>
-                <div className="font-mono text-[12px] text-slate-500 mt-2">{a}</div>
+                <div className="text-[12px] font-medium text-slate-400 mt-2">{a}</div>
               </Reveal>
             ))}
           </div>
@@ -146,11 +146,11 @@ export default function Solutions() {
                       onClick={() => setOpenFaq(isOpen ? null : i)}
                       className="w-full p-6 text-left flex items-center justify-between gap-4 font-display font-bold text-ink text-[17px] hover:text-electric transition-colors cursor-pointer"
                     >
-                      <span className="flex items-center gap-3">
-                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 bg-slate-100 px-2.5 py-1 rounded-md">
+                      <span className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-electric shrink-0">
                           {faq.category || 'Compliance'}
                         </span>
-                        {faq.question}
+                        <span>{faq.question}</span>
                       </span>
                       <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 border border-slate-200 transition-transform ${isOpen ? 'rotate-180 bg-electric text-white border-electric' : 'text-slate-500 bg-slate-50'}`}>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">

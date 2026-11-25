@@ -367,64 +367,14 @@ export default function Navbar() {
   const currentCat =
     SOLUTIONS_NESTED.find((c) => c.id === activeSolutionCat) || SOLUTIONS_NESTED[0]
 
-  const isTickerActive = (settings?.ticker_enabled === 'true' || settings?.ticker_enabled === true) && settings?.ticker_text
-
   return (
     <>
-      {/* ================= TOP UTILITY BAR ================= */}
-      <div
-        className={`bg-[#0B192C] text-slate-300 text-[12px] border-b border-white/[0.08] relative z-[60] transition-all duration-300 overflow-hidden ${
-          scrolled ? 'max-h-0 opacity-0 pointer-events-none' : 'max-h-11 opacity-100'
-        }`}
-      >
-        <div className="max-w-[1360px] mx-auto px-6 py-2 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-5 min-w-0">
-            {isTickerActive ? (
-              <span className="inline-flex items-center gap-2 text-amber-300 text-[11.5px] font-semibold tracking-wide truncate max-w-2xl">
-                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
-                <span className="truncate">{settings.ticker_text}</span>
-              </span>
-            ) : (
-              <>
-                <span className="hidden md:inline-flex items-center gap-2 truncate text-slate-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  {settings?.headquarters_address || CORP.address}
-                </span>
-                <span className="hidden lg:inline-flex items-center gap-1.5 text-slate-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  National Operations Command Center
-                </span>
-              </>
-            )}
-          </div>
-          <div className="flex items-center gap-3.5 text-[11.5px]">
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-slate-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              PTA Licensed · SECP Registered
-            </span>
-            <span className="hidden sm:inline text-white/20">|</span>
-            <a
-              href="https://esstrack.esspl.com.pk/login"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-slate-200 hover:text-white px-2.5 py-0.5 rounded border border-white/15 hover:border-white/30 hover:bg-white/10 transition-all font-medium text-[11.5px]"
-              title="Open ESS Track Fleet Telematics Portal (esstrack.esspl.com.pk)"
-            >
-              <span>ESS Track Portal</span>
-              <SamsaraArrow className="opacity-80 scale-90" />
-            </a>
-          </div>
-        </div>
-      </div>
-
-
       {/* ================= PREVIOUS SEAMLESS NAVBAR (WITHOUT BOX BORDERS) ================= */}
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 relative ${
-          solid
+        className={`sticky top-0 z-50 transition-all duration-300 relative ${solid
             ? 'bg-white/95 backdrop-blur-xl border-b border-slate-200/80 shadow-[0_4px_24px_-4px_rgba(15,23,42,0.08)]'
             : 'bg-transparent border-b border-transparent'
-        }`}
+          }`}
         onMouseLeave={handleMouseLeave}
       >
         <div className="max-w-[1360px] mx-auto px-6 h-[72px] flex items-center justify-between gap-6">
@@ -441,10 +391,9 @@ export default function Navbar() {
               <NavLink
                 to="/solutions"
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-display font-semibold text-[14.5px] transition-colors ${
-                    activeMenu === 'solutions' || isActive
-                      ? 'text-electric bg-sky-50/70'
-                      : heroDark
+                  `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-display font-semibold text-[14.5px] transition-colors ${activeMenu === 'solutions' || isActive
+                    ? 'text-electric bg-sky-50/70'
+                    : heroDark
                       ? 'text-slate-200 hover:text-white hover:bg-white/10'
                       : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
                   }`
@@ -463,10 +412,9 @@ export default function Navbar() {
               <NavLink
                 to="/ess-track"
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-display font-semibold text-[14.5px] transition-colors ${
-                    isActive
-                      ? 'text-electric bg-sky-50/70 font-bold'
-                      : heroDark
+                  `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-display font-semibold text-[14.5px] transition-colors ${isActive
+                    ? 'text-[#B35209] bg-[#FDF3E7] font-bold'
+                    : heroDark
                       ? 'text-slate-200 hover:text-white hover:bg-white/10'
                       : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
                   }`
@@ -484,10 +432,9 @@ export default function Navbar() {
               <NavLink
                 to="/products"
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-display font-semibold text-[14.5px] transition-colors ${
-                    activeMenu === 'products' || isActive
-                      ? 'text-electric bg-sky-50/70'
-                      : heroDark
+                  `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-display font-semibold text-[14.5px] transition-colors ${activeMenu === 'products' || isActive
+                    ? 'text-electric bg-sky-50/70'
+                    : heroDark
                       ? 'text-slate-200 hover:text-white hover:bg-white/10'
                       : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
                   }`
@@ -505,10 +452,9 @@ export default function Navbar() {
             <NavLink
               to="/blog"
               className={({ isActive }) =>
-                `px-3.5 py-2 rounded-lg font-display font-semibold text-[14.5px] transition-colors ${
-                  isActive
-                    ? 'text-electric'
-                    : heroDark
+                `px-3.5 py-2 rounded-lg font-display font-semibold text-[14.5px] transition-colors ${isActive
+                  ? 'text-electric'
+                  : heroDark
                     ? 'text-slate-200 hover:text-white hover:bg-white/10'
                     : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
                 }`
@@ -525,10 +471,9 @@ export default function Navbar() {
               <NavLink
                 to="/about"
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-display font-semibold text-[14.5px] transition-colors ${
-                    activeMenu === 'about' || isActive
-                      ? 'text-electric bg-sky-50/70'
-                      : heroDark
+                  `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-display font-semibold text-[14.5px] transition-colors ${activeMenu === 'about' || isActive
+                    ? 'text-electric bg-sky-50/70'
+                    : heroDark
                       ? 'text-slate-200 hover:text-white hover:bg-white/10'
                       : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
                   }`
@@ -546,10 +491,9 @@ export default function Navbar() {
             <NavLink
               to="/contact"
               className={({ isActive }) =>
-                `px-3.5 py-2 rounded-lg font-display font-semibold text-[14.5px] transition-colors ${
-                  isActive
-                    ? 'text-electric'
-                    : heroDark
+                `px-3.5 py-2 rounded-lg font-display font-semibold text-[14.5px] transition-colors ${isActive
+                  ? 'text-electric'
+                  : heroDark
                     ? 'text-slate-200 hover:text-white hover:bg-white/10'
                     : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
                 }`
@@ -565,9 +509,8 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className={`flex h-9 w-9 items-center justify-center rounded-lg transition-all hover:opacity-80 cursor-pointer ${
-                heroDark ? 'text-white hover:bg-white/10' : 'text-slate-700 hover:bg-slate-100'
-              }`}
+              className={`flex h-9 w-9 items-center justify-center rounded-lg transition-all hover:opacity-80 cursor-pointer ${heroDark ? 'text-white hover:bg-white/10' : 'text-slate-700 hover:bg-slate-100'
+                }`}
               aria-label="Search"
               title="Search ESSPL services, hardware, roles (Ctrl+K)"
             >
@@ -590,9 +533,8 @@ export default function Navbar() {
             {/* Phone Icon Button (Samsara Style) */}
             <a
               href="tel:+922134330887"
-              className={`flex h-9 w-9 items-center justify-center rounded-lg transition-all hover:opacity-80 cursor-pointer ${
-                heroDark ? 'text-white hover:bg-white/10' : 'text-slate-700 hover:bg-slate-100'
-              }`}
+              className={`flex h-9 w-9 items-center justify-center rounded-lg transition-all hover:opacity-80 cursor-pointer ${heroDark ? 'text-white hover:bg-white/10' : 'text-slate-700 hover:bg-slate-100'
+                }`}
               aria-label="Call ESSPL"
               title="Call ESSPL: +92 21 34330887"
             >
@@ -615,11 +557,10 @@ export default function Navbar() {
             {/* Portal Link */}
             <Link
               to="/portal"
-              className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg font-display font-medium text-[13.5px] transition-colors ${
-                heroDark
+              className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg font-display font-medium text-[13.5px] transition-colors ${heroDark
                   ? 'text-slate-300 hover:text-white hover:bg-white/10'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-              }`}
+                }`}
             >
               Portal
             </Link>
@@ -627,28 +568,24 @@ export default function Navbar() {
             {/* Mobile Hamburger Button */}
             <button
               onClick={() => setOpen(!open)}
-              className={`lg:hidden w-10 h-10 rounded-lg border flex flex-col items-center justify-center gap-[5px] transition-colors cursor-pointer ${
-                heroDark
+              className={`lg:hidden w-10 h-10 rounded-lg border flex flex-col items-center justify-center gap-[5px] transition-colors cursor-pointer ${heroDark
                   ? 'border-white/20 bg-white/10 text-white'
                   : 'border-slate-200 bg-white text-slate-800'
-              }`}
+                }`}
               aria-label="Menu"
               aria-expanded={open}
             >
               <span
-                className={`block w-5 h-0.5 rounded transition-all ${
-                  heroDark ? 'bg-white' : 'bg-slate-800'
-                } ${open ? 'translate-y-[7px] rotate-45' : ''}`}
+                className={`block w-5 h-0.5 rounded transition-all ${heroDark ? 'bg-white' : 'bg-slate-800'
+                  } ${open ? 'translate-y-[7px] rotate-45' : ''}`}
               />
               <span
-                className={`block w-5 h-0.5 rounded transition-all ${
-                  heroDark ? 'bg-white' : 'bg-slate-800'
-                } ${open ? 'opacity-0' : ''}`}
+                className={`block w-5 h-0.5 rounded transition-all ${heroDark ? 'bg-white' : 'bg-slate-800'
+                  } ${open ? 'opacity-0' : ''}`}
               />
               <span
-                className={`block w-5 h-0.5 rounded transition-all ${
-                  heroDark ? 'bg-white' : 'bg-slate-800'
-                } ${open ? '-translate-y-[7px] -rotate-45' : ''}`}
+                className={`block w-5 h-0.5 rounded transition-all ${heroDark ? 'bg-white' : 'bg-slate-800'
+                  } ${open ? '-translate-y-[7px] -rotate-45' : ''}`}
               />
             </button>
           </div>
@@ -665,7 +602,7 @@ export default function Navbar() {
             <div className="flex flex-row min-h-[350px]">
               {/* Left Category Column (Darker Light Grey #F1F5F9) */}
               <div className="w-[28%] border-r border-slate-200 py-4 bg-[#F1F5F9]">
-                <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-bold px-6 pb-2.5">
+                <div className="text-[11px] uppercase tracking-wider text-slate-500 font-bold px-6 pb-2.5">
                   Solution Categories
                 </div>
                 <div className="space-y-0.5">
@@ -677,11 +614,10 @@ export default function Navbar() {
                         type="button"
                         onMouseEnter={() => setActiveSolutionCat(cat.id)}
                         onClick={() => setActiveSolutionCat(cat.id)}
-                        className={`w-full text-left px-6 py-3 transition-colors flex items-center justify-between group cursor-pointer ${
-                          isSelected
+                        className={`w-full text-left px-6 py-3 transition-colors flex items-center justify-between group cursor-pointer ${isSelected
                             ? 'bg-white text-electric font-semibold border-l-4 border-electric shadow-sm'
                             : 'text-slate-700 hover:bg-slate-200/60 hover:text-slate-950'
-                        }`}
+                          }`}
                       >
                         <div>
                           <span className="block text-[14px] leading-snug">{cat.title}</span>
@@ -690,9 +626,8 @@ export default function Navbar() {
                           </span>
                         </div>
                         <SamsaraArrow
-                          className={`${
-                            isSelected ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-1 group-hover:opacity-70 group-hover:translate-x-0'
-                          }`}
+                          className={`${isSelected ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-1 group-hover:opacity-70 group-hover:translate-x-0'
+                            }`}
                         />
                       </button>
                     )
@@ -837,7 +772,7 @@ export default function Navbar() {
             onMouseEnter={() => handleMouseEnter('about')}
           >
             <div className="p-5 space-y-1 bg-white">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-bold px-3 pb-2 border-b border-slate-200 mb-2">
+              <div className="text-[11px] uppercase tracking-wider text-slate-500 font-bold px-3 pb-2 border-b border-slate-200 mb-2">
                 About ESSPL
               </div>
 
@@ -853,7 +788,7 @@ export default function Navbar() {
                         {item.t}
                       </span>
                       {item.hiring && (
-                        <span className="text-[10.5px] font-mono uppercase tracking-wider bg-emerald-600 text-white font-bold px-2 py-0.2 rounded-full">
+                        <span className="text-[11.5px] font-semibold text-emerald-700">
                           We're Hiring
                         </span>
                       )}
@@ -882,15 +817,13 @@ export default function Navbar() {
       <div className={`fixed inset-0 z-[70] lg:hidden ${open ? 'visible' : 'invisible'}`}>
         <div
           onClick={() => setOpen(false)}
-          className={`absolute inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity duration-300 ${
-            open ? 'opacity-100' : 'opacity-0'
-          }`}
+          className={`absolute inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'
+            }`}
         />
         <aside
           ref={drawerRef}
-          className={`absolute top-0 right-0 bottom-0 w-[min(420px,90vw)] bg-white shadow-2xl transition-transform duration-300 overflow-y-auto p-6 flex flex-col justify-between ${
-            open ? 'translate-x-0' : 'translate-x-full'
-          }`}
+          className={`absolute top-0 right-0 bottom-0 w-[min(420px,90vw)] bg-white shadow-2xl transition-transform duration-300 overflow-y-auto p-6 flex flex-col justify-between ${open ? 'translate-x-0' : 'translate-x-full'
+            }`}
         >
           <div>
             <div className="flex items-center justify-between mb-5 pb-3 border-b border-slate-200">
@@ -969,7 +902,7 @@ export default function Navbar() {
                       className="block py-2 text-[13.5px] font-semibold text-electric flex items-center justify-between"
                     >
                       <span>Enterprise IT & Software</span>
-                      <span className="text-[10px] font-mono uppercase bg-sky-100 text-electric px-1.5 py-0.5 rounded font-bold">
+                      <span className="text-[10px] uppercase bg-sky-100 text-electric px-1.5 py-0.5 rounded font-bold">
                         Dedicated
                       </span>
                     </Link>
@@ -985,34 +918,34 @@ export default function Navbar() {
                   className="flex items-center justify-between py-2.5 font-display font-bold text-[15px] text-ink"
                 >
                   <span>ESS-Track Telematics</span>
-                  <span className="text-[11px] font-mono font-semibold text-mute bg-paper border border-line px-2 py-0.5 rounded">PTA</span>
+                  <span className="text-[11px] font-semibold text-mute bg-paper border border-line px-2 py-0.5 rounded">PTA</span>
                 </Link>
                 <div className="grid grid-cols-2 gap-2 pb-2">
                   <Link
                     to="/ess-track/packages"
                     onClick={() => setMobileOpen(false)}
-                    className="text-[13px] text-mute py-1 hover:text-electric"
+                    className="text-[13px] text-mute py-1 hover:text-[#D46916]"
                   >
                     Packages & Pricing
                   </Link>
                   <Link
                     to="/ess-track/hardware"
                     onClick={() => setMobileOpen(false)}
-                    className="text-[13px] text-mute py-1 hover:text-electric"
+                    className="text-[13px] text-mute py-1 hover:text-[#D46916]"
                   >
                     Hardware Specs
                   </Link>
                   <Link
                     to="/ess-track/stories"
                     onClick={() => setMobileOpen(false)}
-                    className="text-[13px] text-mute py-1 hover:text-electric"
+                    className="text-[13px] text-mute py-1 hover:text-[#D46916]"
                   >
                     Recovery Cases
                   </Link>
                   <Link
                     to="/ess-track/contact"
                     onClick={() => setMobileOpen(false)}
-                    className="text-[13px] text-mute py-1 hover:text-electric"
+                    className="text-[13px] text-mute py-1 hover:text-[#D46916]"
                   >
                     Contact & Booking
                   </Link>
@@ -1079,11 +1012,11 @@ export default function Navbar() {
                     </Link>
                     <Link
                       to="/careers"
-                      className="block py-2 text-[13.5px] font-semibold text-emerald-700 flex items-center justify-between"
+                      className="block py-2 text-[13.5px] font-medium text-slate-700 hover:text-electric flex items-center justify-between"
                     >
                       <span>Careers & Job Openings</span>
-                      <span className="text-[10px] font-mono uppercase bg-emerald-600 text-white px-2 py-0.5 rounded-full font-bold">
-                        Hiring
+                      <span className="text-[11.5px] font-semibold text-emerald-700">
+                        We're Hiring
                       </span>
                     </Link>
                     <Link
@@ -1122,7 +1055,7 @@ export default function Navbar() {
                 className="drawer-link flex items-center justify-between py-3 px-3 rounded font-medium text-[15px] text-electric hover:bg-slate-50 border-t border-slate-200"
               >
                 <span>ESS Track Portal Login</span>
-                <span className="text-[11px] font-mono bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded">esstrack.esspl.com.pk ↗</span>
+                <span className="text-[11px] bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded font-medium">esstrack.esspl.com.pk ↗</span>
               </a>
               <Link
                 to="/portal"

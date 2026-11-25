@@ -150,7 +150,7 @@ export default function SLABookingModal({ isOpen, onClose, selectedPackage, plan
                 )}
               </div>
               <div className="text-right">
-                <span className="text-[20px] font-extrabold text-electric font-mono">{calculateTotal()}</span>
+                <span className="text-[20px] font-extrabold text-electric font-display tracking-tight">{calculateTotal()}</span>
                 <span className="text-[11px] text-mute block">{planType === 'rental' ? 'Annual Plan' : 'Hardware Included'}</span>
               </div>
             </div>
@@ -179,7 +179,7 @@ export default function SLABookingModal({ isOpen, onClose, selectedPackage, plan
                     placeholder="0300-1234567"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full p-2.5 rounded-lg border border-line text-[13px] bg-white focus:outline-none focus:border-electric font-mono"
+                    className="w-full p-2.5 rounded-lg border border-line text-[13px] bg-white focus:outline-none focus:border-electric"
                   />
                 </div>
                 <div>
@@ -189,7 +189,7 @@ export default function SLABookingModal({ isOpen, onClose, selectedPackage, plan
                     placeholder="42101-1234567-1"
                     value={formData.cnic}
                     onChange={(e) => setFormData({ ...formData, cnic: e.target.value })}
-                    className="w-full p-2.5 rounded-lg border border-line text-[13px] bg-white focus:outline-none focus:border-electric font-mono"
+                    className="w-full p-2.5 rounded-lg border border-line text-[13px] bg-white focus:outline-none focus:border-electric"
                   />
                 </div>
                 <div>
@@ -224,7 +224,7 @@ export default function SLABookingModal({ isOpen, onClose, selectedPackage, plan
                     placeholder="e.g. BEX-482 or Applied For"
                     value={formData.vehicle_reg}
                     onChange={(e) => setFormData({ ...formData, vehicle_reg: e.target.value })}
-                    className="w-full p-2.5 rounded-lg border border-line text-[13px] font-mono font-bold text-ink focus:outline-none focus:border-electric"
+                    className="w-full p-2.5 rounded-lg border border-line text-[13px] font-semibold text-ink focus:outline-none focus:border-electric"
                   />
                 </div>
                 <div>
@@ -348,7 +348,7 @@ export default function SLABookingModal({ isOpen, onClose, selectedPackage, plan
               <p className="text-[13px] text-mute mt-1">
                 Enter the 4-digit code sent to <strong>{formData.phone}</strong>
               </p>
-              <span className="inline-block mt-1 text-[11px] font-mono text-electric bg-sky-soft px-2 py-0.5 rounded">
+              <span className="inline-block mt-1 text-[11.5px] text-electric font-medium">
                 Demo Verification Code: <strong>7860</strong>
               </span>
             </div>
@@ -360,7 +360,7 @@ export default function SLABookingModal({ isOpen, onClose, selectedPackage, plan
               value={otpInput}
               onChange={(e) => setOtpInput(e.target.value)}
               placeholder="7860"
-              className="w-40 text-center py-2.5 text-[22px] font-mono font-bold tracking-widest border border-line rounded-lg focus:outline-none focus:border-electric mx-auto"
+              className="w-40 text-center py-2.5 text-[22px] font-display font-bold tracking-widest border border-line rounded-lg focus:outline-none focus:border-electric mx-auto"
             />
 
             <div className="flex items-center justify-center gap-3 pt-2">
@@ -390,7 +390,7 @@ export default function SLABookingModal({ isOpen, onClose, selectedPackage, plan
             </div>
 
             <div>
-              <div className="text-[12px] font-mono text-mute uppercase tracking-wider">Booking Logged</div>
+              <div className="text-[12px] font-semibold text-mute uppercase tracking-wider">Booking Logged</div>
               <h3 className="text-[20px] font-display font-extrabold text-ink mt-0.5">
                 Agreement #{orderResult?.order_number} Confirmed
               </h3>

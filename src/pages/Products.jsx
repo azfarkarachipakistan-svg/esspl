@@ -3,7 +3,7 @@ import PageHero from '../components/PageHero.jsx'
 import SectionHead from '../components/SectionHead.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { I } from '../components/Navbar.jsx'
-import { PRODUCTS, FILTERS, CORP } from '../data/site.js'
+import { PRODUCTS, FILTERS, CORP, getProductImage } from '../data/site.js'
 
 export default function Products() {
   const [allProducts, setAllProducts] = useState(PRODUCTS)
@@ -28,6 +28,7 @@ export default function Products() {
             brand: p.brand,
             cat: p.cat,
             catLabel: p.cat_label || p.cat,
+            img: p.image_url || getProductImage(p),
             specs: Array.isArray(p.specs) ? p.specs.map(s => typeof s === 'string' ? s : `${s.label}: ${s.value}`) : [],
             features: [p.model, p.brand],
             inStock: Boolean(p.in_stock),
@@ -193,24 +194,32 @@ export default function Products() {
             {list.map((p, i) => (
               <Reveal key={p.model} delay={Math.min((i % 6) * 0.06, 0.3)} className="h-full">
                 <article className="bg-white border border-line rounded-2xl overflow-hidden shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_50px_-12px_rgba(15,23,42,0.16)] hover:-translate-y-1.5 transition-all duration-300 h-full flex flex-col">
-                  {/* Image Placeholder with Gradient */}
-                  <div className="aspect-[16/10] flex items-center justify-center relative" style={{ background: 'linear-gradient(135deg,#F8FAFC,#E8EEF6)' }}>
-                    <span className="absolute top-3.5 left-3.5 bg-navy text-white text-[10px] font-bold tracking-[0.1em] uppercase px-3 py-1.5 rounded-full">{p.brand}</span>
-                    <span className="font-mono font-bold text-mute text-[15px] px-6 text-center">{p.model}</span>
+                  {/* Device Product Photo */}
+                  <div className="aspect-[16/10] bg-[#F5F7FA] overflow-hidden border-b border-line">
+                    <img
+                      src={getProductImage(p)}
+                      alt={`${p.brand} ${p.model} ${p.name}`}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
                   </div>
 
                   <div className="p-6 flex flex-col gap-2 flex-1">
-                    <div className="text-[11px] font-bold tracking-[0.12em] uppercase text-electric">{p.catLabel}</div>
-                    <h3 className="font-display font-bold text-ink text-[17px] leading-snug">{p.name}</h3>
-                    <ul className="space-y-2 mt-2 mb-4">
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-bold tracking-[0.12em] uppercase">
+                      <span className="text-electric">{p.catLabel}</span>
+                      <span className="text-slate-400">{p.brand}</span>
+                    </div>
+                    <h3 className="font-display font-bold text-ink text-[17.5px] leading-snug">{p.name}</h3>
+                    <div className="text-[12.5px] font-medium text-mute">{p.model}</div>
+                    <ul className="space-y-2 mt-2 mb-5">
                       {p.specs.map(s => (
                         <li key={s} className="flex gap-2.5 text-[13.5px] text-mute">
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-3.5 h-3.5 text-mint shrink-0 mt-1">{I.check}</svg>{s}
                         </li>
                       ))}
                     </ul>
-                    <div className="mt-auto flex items-center justify-between gap-3 pt-2">
-                      <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 text-[11px] font-bold uppercase tracking-wide px-3 py-1.5 rounded-full">CE Approved</span>
+                    <div className="mt-auto flex items-center justify-between gap-3 pt-3 border-t border-line">
+                      <span className="text-[11.5px] font-bold uppercase tracking-wider text-emerald-700">CE Approved</span>
                       <div className="flex gap-2">
                         <button
                           onClick={() => add(p)}
@@ -279,7 +288,7 @@ export default function Products() {
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-8 h-8">{I.check}</svg>
                   </div>
                   <h4 className="font-display font-extrabold text-ink text-[22px] mb-2">Quotation Request Dispatched!</h4>
-                  <p className="text-mute text-[15px] max-w-md mx-auto mb-4">Your quotation request has been logged under reference <strong className="text-ink font-mono">{submittedRef}</strong>. An ESSPL sales engineer will issue the formal stamped invoice within 2 operational hours.</p>
+                  <p className="text-mute text-[15px] max-w-md mx-auto mb-4">Your quotation request has been logged under reference <strong className="text-ink font-display font-bold tracking-tight">{submittedRef}</strong>. An ESSPL sales engineer will issue the formal stamped invoice within 2 operational hours.</p>
                   <div className="flex justify-center gap-3">
                     <button onClick={() => { setBasket([]); setIsModalOpen(false) }} className="font-display font-bold text-[14px] bg-electric text-white px-6 py-2.5 rounded-lg hover:bg-electric-dark transition-colors">Done</button>
                   </div>
@@ -296,13 +305,13 @@ export default function Products() {
                       {basket.map(item => (
                         <div key={item.model} className="flex items-center justify-between p-3.5 bg-paper border border-line rounded-xl">
                           <div className="flex-1 min-w-0 pr-3">
-                            <span className="font-mono font-bold text-electric text-[13px]">{item.model}</span>
+                            <span className="font-display font-bold text-electric text-[14px] tracking-tight">{item.model}</span>
                             <p className="text-ink text-[14px] font-medium truncate">{item.name}</p>
                           </div>
                           <div className="flex items-center gap-3">
                             <div className="flex items-center border border-line rounded-lg bg-white overflow-hidden">
                               <button onClick={() => setQty(item.model, -1)} className="px-2.5 py-1 text-ink2 hover:bg-slate-100 font-bold text-[14px]">−</button>
-                              <span className="px-3 py-1 font-mono font-bold text-[13.5px] text-ink min-w-[32px] text-center">{quantities[item.model] || 1}</span>
+                              <span className="px-3 py-1 font-display font-bold text-[14px] text-ink min-w-[32px] text-center tracking-tight">{quantities[item.model] || 1}</span>
                               <button onClick={() => setQty(item.model, 1)} className="px-2.5 py-1 text-ink2 hover:bg-slate-100 font-bold text-[14px]">+</button>
                             </div>
                             <button onClick={() => remove(item.model)} className="text-slate-400 hover:text-red-500 font-bold text-[15px] p-1">✕</button>

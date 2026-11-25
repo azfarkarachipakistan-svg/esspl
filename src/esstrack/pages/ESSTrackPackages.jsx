@@ -42,7 +42,7 @@ export default function ESSTrackPackages() {
   }
 
   return (
-    <div className="bg-white text-ink2 font-sans selection:bg-electric selection:text-white">
+    <div className="esstrack-theme bg-white text-ink2 font-sans selection:bg-electric selection:text-white">
       <PageHero
         video="./videos/fleet-tracker-highway.mp4"
         crumb="Packages & Pricing"
@@ -109,7 +109,7 @@ export default function ESSTrackPackages() {
                         {pkg.badge || (pkg.popular ? 'Recommended' : 'Standard')}
                       </span>
                       {pkg.popular === 1 && (
-                        <span className="text-[11px] font-bold text-electric bg-sky-soft px-2 py-0.5 rounded">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-electric">
                           Popular
                         </span>
                       )}
@@ -118,7 +118,7 @@ export default function ESSTrackPackages() {
                     <h3 className="font-display font-bold text-ink text-[18px]">{pkg.name}</h3>
 
                     <div className="mt-3 flex items-baseline gap-1">
-                      <span className="text-[28px] font-extrabold text-ink font-mono">{pkg.price}</span>
+                      <span className="text-[28px] font-extrabold text-ink font-display tracking-tight">{pkg.price}</span>
                       <span className="text-[12px] text-mute">{pkg.unit || '/Total'}</span>
                     </div>
 
@@ -190,7 +190,7 @@ export default function ESSTrackPackages() {
                   <div>
                     <div className="flex items-center justify-between mb-2">
                       <h3 className="font-display font-bold text-ink text-[16px]">{addon.name}</h3>
-                      <span className="font-mono font-bold text-[13px] text-electric bg-white px-2 py-0.5 rounded border border-line">
+                      <span className="font-display font-bold text-[14px] text-electric tracking-tight">
                         {addon.price}
                       </span>
                     </div>

@@ -31,9 +31,12 @@ export default function PageHero({ video, poster, image, crumb, title, lede, bad
         <h1 className="ph-el font-display font-extrabold tracking-[-0.02em] leading-[1.05] text-[clamp(2.2rem,4.8vw,3.8rem)] text-white max-w-[860px] text-balance">{title}</h1>
         {lede && <p className="ph-el text-slate-300 text-[17px] max-w-[720px] mt-5">{lede}</p>}
         {badges.length > 0 && (
-          <div className="ph-el flex gap-2.5 flex-wrap mt-7">
-            {badges.map(b => (
-              <span key={b} className="inline-flex items-center gap-2 bg-white/10 border border-white/20 backdrop-blur-md text-slate-100 text-[12px] font-bold uppercase tracking-[0.08em] px-4 py-2 rounded-full">{b}</span>
+          <div className="ph-el flex items-center gap-x-5 gap-y-2 flex-wrap mt-7 text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-300">
+            {badges.map((b, i) => (
+              <span key={b} className="inline-flex items-center gap-5">
+                {i > 0 && <span className="w-1 h-1 rounded-full bg-slate-500" aria-hidden="true" />}
+                <span>{b}</span>
+              </span>
             ))}
           </div>
         )}

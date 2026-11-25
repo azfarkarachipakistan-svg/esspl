@@ -20,22 +20,34 @@ export default function PageHero({ video, image, crumb, title, lede, badges = []
 
   useEffect(() => {
     const v = videoRef.current
-    if (v) {
-      v.muted = true
-      v.defaultMuted = true
-      const playPromise = v.play()
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          // Retry on user interaction if browser policy requires it
-          const playOnInteract = () => {
-            v.play().catch(() => {})
-            window.removeEventListener('click', playOnInteract)
-            window.removeEventListener('scroll', playOnInteract)
-          }
-          window.addEventListener('click', playOnInteract, { once: true })
-          window.addEventListener('scroll', playOnInteract, { once: true })
-        })
-      }
+    if (!v) return
+
+    v.muted = true
+    v.defaultMuted = true
+
+    const playVideo = () => {
+      const p = v.play()
+      if (p !== undefined) p.catch(() => {})
+    }
+    playVideo()
+
+    const handleInteract = () => {
+      if (v.paused) playVideo()
+    }
+    const handleVisibility = () => {
+      if (!document.hidden && v.paused) playVideo()
+    }
+
+    window.addEventListener('click', handleInteract, { once: true })
+    window.addEventListener('touchstart', handleInteract, { once: true })
+    window.addEventListener('scroll', handleInteract, { once: true })
+    document.addEventListener('visibilitychange', handleVisibility)
+
+    return () => {
+      window.removeEventListener('click', handleInteract)
+      window.removeEventListener('touchstart', handleInteract)
+      window.removeEventListener('scroll', handleInteract)
+      document.removeEventListener('visibilitychange', handleVisibility)
     }
   }, [video])
 
@@ -52,7 +64,11 @@ export default function PageHero({ video, image, crumb, title, lede, badges = []
             loop
             playsInline
             preload="auto"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover will-change-transform pointer-events-none"
+            style={{
+              transform: 'translate3d(0, 0, 0)',
+              backfaceVisibility: 'hidden',
+            }}
           />
         </div>
       ) : (
@@ -81,7 +97,7 @@ export default function PageHero({ video, image, crumb, title, lede, badges = []
         <nav className="ph-el flex items-center gap-2.5 text-[13px] font-semibold text-slate-300 mb-5">
           <Link to="/" className="hover:text-white transition-colors">Home</Link>
           <span className="text-slate-500">/</span>
-          <span className="text-blue-300 font-medium">{crumb}</span>
+          <span className="text-[#F6AD55] font-medium">{crumb}</span>
         </nav>
         <h1 className="ph-el font-display font-extrabold tracking-[-0.02em] leading-[1.08] text-[clamp(2.2rem,4.5vw,3.6rem)] text-white max-w-[860px] text-balance drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
           {title}
@@ -92,13 +108,11 @@ export default function PageHero({ video, image, crumb, title, lede, badges = []
           </p>
         )}
         {badges.length > 0 && (
-          <div className="ph-el flex gap-2.5 flex-wrap mt-6">
-            {badges.map((b) => (
-              <span
-                key={b}
-                className="inline-flex items-center gap-2 bg-white/10 border border-white/20 backdrop-blur-md text-white text-[11.5px] font-bold uppercase tracking-[0.08em] px-3.5 py-1.5 rounded-full"
-              >
-                {b}
+          <div className="ph-el flex items-center gap-x-5 gap-y-2 flex-wrap mt-6 text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-300">
+            {badges.map((b, i) => (
+              <span key={b} className="inline-flex items-center gap-5">
+                {i > 0 && <span className="w-1 h-1 rounded-full bg-[#F6AD55]/70" aria-hidden="true" />}
+                <span>{b}</span>
               </span>
             ))}
           </div>

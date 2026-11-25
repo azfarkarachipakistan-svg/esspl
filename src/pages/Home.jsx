@@ -10,7 +10,7 @@ import HorizontalScrub from '../components/HorizontalScrub.jsx'
 import ParallaxImage from '../components/ParallaxImage.jsx'
 import ImageScrubSection from '../components/ImageScrubSection.jsx'
 import { I } from '../components/Navbar.jsx'
-import { PRODUCTS, TESTIMONIALS } from '../data/site.js'
+import { PRODUCTS, TESTIMONIALS, getProductImage } from '../data/site.js'
 import { useCMSSection } from '../context/CMSContext.jsx'
 
 /* ---------- headline word rotator ---------- */
@@ -99,18 +99,15 @@ function EcosystemHorizon() {
             className="group flex flex-col justify-between text-left transition-all duration-300"
           >
             <div>
-              <div className="flex items-center justify-between gap-3 mb-4">
-                <span className="font-mono text-[13px] text-white/50 tracking-wider group-hover:text-[#38BDF8] transition-colors">
+              <div className="mb-4">
+                <span className="font-display font-bold text-[16px] text-white/50 tracking-tight group-hover:text-[#38BDF8] transition-colors">
                   {item.num}
-                </span>
-                <span className="font-mono text-[11px] text-[#38BDF8] px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 group-hover:border-[#38BDF8]/40 transition-colors">
-                  {item.stat}
                 </span>
               </div>
               <h3 className="font-display font-bold text-white text-[19px] lg:text-[21px] tracking-tight group-hover:text-[#38BDF8] transition-colors">
                 {item.title}
               </h3>
-              <p className="text-[12px] font-mono text-slate-400 mt-1 uppercase tracking-wider">
+              <p className="text-[12px] text-slate-400 mt-1 uppercase tracking-wider font-medium">
                 {item.subtitle}
               </p>
               <p className="text-slate-300 text-[13.5px] leading-relaxed mt-3.5 group-hover:text-white transition-colors">
@@ -192,7 +189,7 @@ function Roi() {
         />
 
         <div className="relative">
-          <span className="inline-block bg-white/10 text-slate-200 text-[10px] font-mono font-bold uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full mb-2.5 border border-white/10">
+          <span className="text-sky-400 text-[11px] font-bold uppercase tracking-[0.14em] block mb-2">
             ENGINEERING SURVEY
           </span>
           <h3 className="font-display font-bold text-white text-[20px] md:text-[22px] tracking-tight">
@@ -230,7 +227,7 @@ function Roi() {
               {I.arrow}
             </svg>
           </Link>
-          <p className="text-slate-400 text-[11px] text-center mt-2 font-mono">
+          <p className="text-slate-400 text-[11px] text-center mt-2">
             Available nationwide · Provided without obligation
           </p>
         </div>
@@ -270,13 +267,21 @@ function ProductRail() {
         {items.slice(0, 8).map((p, i) => (
           <Reveal key={p.model} delay={Math.min(i * 0.06, 0.3)} className="snap-start shrink-0 w-[300px]">
             <div className="bg-white border border-line rounded-2xl overflow-hidden shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_50px_-12px_rgba(15,23,42,0.16)] hover:-translate-y-1.5 transition-all duration-300 h-full flex flex-col">
-              <div className="aspect-[16/10] flex items-center justify-center relative" style={{ background: 'linear-gradient(135deg,#F8FAFC,#E8EEF6)' }}>
-                <span className="absolute top-3 left-3 bg-navy text-white text-[10px] font-bold tracking-[0.1em] uppercase px-2.5 py-1 rounded-full">{p.brand}</span>
-                <span className="font-mono font-bold text-[15px] text-mute">{p.model}</span>
+              <div className="aspect-[16/10] bg-[#F5F7FA] overflow-hidden border-b border-line">
+                <img
+                  src={getProductImage(p)}
+                  alt={`${p.brand} ${p.model} ${p.name}`}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div className="p-5 flex flex-col gap-1.5 flex-1">
-                <div className="text-[11px] font-bold tracking-[0.12em] uppercase text-electric">{p.catLabel}</div>
-                <div className="font-display font-bold text-ink text-[15.5px] leading-snug">{p.name}</div>
+                <div className="flex items-center justify-between gap-2 text-[11px] font-bold tracking-[0.12em] uppercase">
+                  <span className="text-electric">{p.catLabel}</span>
+                  <span className="text-slate-400">{p.brand}</span>
+                </div>
+                <div className="font-display font-bold text-ink text-[16px] leading-snug">{p.name}</div>
+                <div className="text-[12.5px] font-medium text-mute">{p.model}</div>
                 <div className="mt-auto pt-3"><Link to="/products" className="text-electric font-bold text-[13.5px] inline-flex items-center gap-1.5 hover:gap-3 transition-all">View specs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4">{I.arrow}</svg></Link></div>
               </div>
             </div>
@@ -416,7 +421,7 @@ export default function Home() {
         <div className="max-w-[1280px] mx-auto px-6">
           <RevealLines className="font-display font-extrabold tracking-[-0.02em] leading-[1.14] text-[clamp(1.8rem,3.8vw,3rem)] text-ink max-w-[1000px] text-balance">
             <Line>Security fails at handovers.</Line>
-            <Line><span className="text-mute">So we don't hand over — one team surveys,</span></Line>
+            <Line><span className="text-mute">So we don't hand over. One team surveys,</span></Line>
             <Line><span className="text-mute">installs, monitors and maintains.</span></Line>
           </RevealLines>
           <Reveal delay={0.2} className="mt-8 flex gap-4 flex-wrap">
@@ -428,7 +433,7 @@ export default function Home() {
       {/* ================= SERVICES — sticky deck ================= */}
       <section className="pb-[110px]">
         <div className="max-w-[1280px] mx-auto px-6">
-          <SectionHead eyebrow="What we engineer" title={'One partner\nfor the full security stack'} lede="From the perimeter fence to the cloud dashboard — surveyed, installed and monitored by a single accountable team." />
+          <SectionHead eyebrow="What we engineer" title={'One partner\nfor the full security stack'} lede="From the perimeter fence to the monitoring room: surveyed, installed and maintained by a single accountable team." />
           <div className="relative">
             {servicesList.map((s, i) => (
               <div key={s.n} className="sticky mb-[4vh]" style={{ top: `${96 + i * 16}px` }}>
@@ -437,8 +442,8 @@ export default function Home() {
                     <ParallaxImage src={s.img} alt={s.t} className="min-h-[260px]" />
                     <div className="p-9 md:p-12 flex flex-col justify-center">
                       <div className="flex items-center justify-between mb-5">
-                        <span className="font-mono font-bold text-electric text-[14px]">{s.n}</span>
-                        <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-mute bg-paper border border-line rounded-full px-3.5 py-1.5">{s.tag}</span>
+                        <span className="font-display font-bold text-electric text-[18px] tracking-tight">{s.n}</span>
+                        <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-slate-400">{s.tag}</span>
                       </div>
                       <h3 className="font-display font-extrabold text-ink tracking-tight text-[clamp(1.5rem,2.6vw,2.1rem)] mb-4">{s.t}</h3>
                       <p className="text-mute text-[16px] mb-7">{s.d}</p>
@@ -464,7 +469,7 @@ export default function Home() {
             dark
             eyebrow="Connected operations"
             title={'Preview the ESS\nsoftware ecosystem'}
-            lede="The same dashboards our clients open every morning — fleet, fuel, video and identity, unified."
+            lede="The same dashboards our clients open every morning across fleet, fuel, video and access control."
           />
           <div className="mt-12 lg:mt-16">
             <Reveal><EcosystemHorizon /></Reveal>
@@ -539,7 +544,7 @@ export default function Home() {
             <Line><span className="text-slate-300">at National Stadium Karachi.</span></Line>
           </RevealLines>
           <Reveal delay={0.15} className="bg-white/[0.94] backdrop-blur-xl rounded-[20px] p-9 md:p-11 shadow-2xl">
-            <span className="inline-block bg-amber-soft text-[#C25700] text-[11px] font-bold uppercase tracking-[0.1em] px-3.5 py-1.5 rounded-full mb-5">Reference deployment</span>
+            <span className="inline-block text-[#C25700] text-[12px] font-bold uppercase tracking-[0.14em] mb-4">Reference deployment</span>
             <p className="text-ink2 text-[16px] mb-6">When 30,000+ fans fill a stadium, there is no second take. ESSPL delivered the multi-channel event surveillance command for Pakistan Super League fixtures in Karachi.</p>
             <ul className="space-y-3.5 mb-8">
               {[['Multi-channel surveillance command', 'Synchronized camera matrix with a single operational picture.'], ['Crowd-flow screening', 'Walk-through gates and handheld scanners at every entry tier.'], ['Emergency response protocol', 'Rehearsed escalation paths coordinated with venue security.']].map(([t, d]) => (
@@ -557,7 +562,7 @@ export default function Home() {
       {/* ================= TESTIMONIALS ================= */}
       <section className="py-[110px]">
         <div className="max-w-[1280px] mx-auto px-6">
-          <SectionHead eyebrow="Client voices" title="Trusted where failure isn't an option" />
+          <SectionHead eyebrow="Client voices" title="Trusted across critical operations" />
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {TESTIMONIALS.map((t, i) => (
               <Reveal key={t.n} delay={Math.min(i * 0.07, 0.28)} className="bg-white border border-line rounded-2xl p-8 shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_50px_-12px_rgba(15,23,42,0.16)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col">

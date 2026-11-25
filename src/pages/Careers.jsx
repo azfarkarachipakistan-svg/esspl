@@ -232,11 +232,6 @@ export default function Careers() {
     <>
       {/* ================= HERO ================= */}
       <section className="relative pt-[140px] pb-[90px] bg-[#0B192C] text-white overflow-hidden">
-        <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
-          <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-electric blur-[120px]" />
-          <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full bg-[#38BDF8] blur-[100px]" />
-        </div>
-
         <div className="relative z-10 max-w-[1280px] mx-auto px-6">
           <div className="max-w-[820px]">
             <RevealLines className="font-display font-black tracking-[-0.03em] leading-[1.04] text-[clamp(2.4rem,5.4vw,4.2rem)] text-white mb-6">
@@ -259,7 +254,7 @@ export default function Careers() {
               ].map(([val, label]) => (
                 <div key={label}>
                   <div className="font-display font-extrabold text-[22px] text-white tracking-tight">{val}</div>
-                  <div className="text-[12px] font-mono text-slate-400 mt-0.5">{label}</div>
+                  <div className="text-[12.5px] font-medium text-slate-400 mt-0.5">{label}</div>
                 </div>
               ))}
             </div>
@@ -326,7 +321,7 @@ export default function Careers() {
                   <div className="w-10 h-10 rounded-xl bg-white border border-line flex items-center justify-center mb-5 shadow-xs">
                     {p.icon}
                   </div>
-                  <span className="font-mono text-[11px] text-electric font-bold block mb-1.5">{p.num}</span>
+                  <span className="font-display text-[15px] text-electric font-bold block mb-1.5 tracking-tight">{p.num}</span>
                   <h3 className="font-display font-bold text-ink text-[17px] mb-2.5 leading-snug">{p.title}</h3>
                   <p className="text-mute text-[14px] leading-relaxed">{p.desc}</p>
                 </div>
@@ -341,7 +336,7 @@ export default function Careers() {
         <div className="max-w-[1280px] mx-auto px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              <span className="text-electric font-mono text-[12px] font-bold tracking-[0.16em] uppercase block mb-2">
+              <span className="text-electric text-[12px] font-bold tracking-[0.16em] uppercase block mb-2">
                 Open Positions
               </span>
               <h2 className="font-display font-extrabold text-[clamp(1.9rem,3.4vw,2.7rem)] text-ink tracking-tight">
@@ -377,14 +372,14 @@ export default function Careers() {
               >
                 <div className="max-w-[760px]">
                   <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-electric bg-blue-50 border border-blue-200/60 px-2.5 py-0.5 rounded-full">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-electric bg-blue-50 border border-blue-200/60 px-2.5 py-0.5 rounded-full">
                       {job.dept}
                     </span>
-                    <span className="text-[11.5px] font-mono text-slate-500">
+                    <span className="text-[12px] text-slate-500 font-medium">
                       {job.type}
                     </span>
                     <span className="text-slate-300">·</span>
-                    <span className="text-[11.5px] font-mono text-slate-500">
+                    <span className="text-[12px] text-slate-500 font-medium">
                       {job.loc}
                     </span>
                   </div>
@@ -443,13 +438,13 @@ export default function Careers() {
           <div className="relative bg-white rounded-2xl shadow-2xl max-w-[760px] w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 z-10 border border-line">
             <div className="flex items-start justify-between gap-4 pb-5 border-b border-line mb-6">
               <div>
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-electric bg-blue-50 border border-blue-200/60 px-2.5 py-0.5 rounded-full inline-block mb-2">
+                <span className="text-[11.5px] font-bold uppercase tracking-wider text-electric block mb-1.5">
                   {selectedJob.dept}
                 </span>
                 <h2 className="font-display font-extrabold text-[22px] sm:text-[25px] text-ink tracking-tight">
                   {selectedJob.title}
                 </h2>
-                <div className="flex flex-wrap items-center gap-2 text-[12.5px] font-mono text-slate-500 mt-1">
+                <div className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-slate-500 mt-1">
                   <span>{selectedJob.loc}</span>
                   <span>·</span>
                   <span>{selectedJob.type}</span>
@@ -522,7 +517,7 @@ export default function Careers() {
                   <form onSubmit={handleFormSubmit} className="space-y-4">
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-[12px] font-mono uppercase tracking-wider text-slate-600 mb-1.5">
+                        <label className="block text-[12px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
                           Full Name *
                         </label>
                         <input
@@ -535,7 +530,7 @@ export default function Careers() {
                         />
                       </div>
                       <div>
-                        <label className="block text-[12px] font-mono uppercase tracking-wider text-slate-600 mb-1.5">
+                        <label className="block text-[12px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
                           Email Address *
                         </label>
                         <input
@@ -551,7 +546,7 @@ export default function Careers() {
 
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-[12px] font-mono uppercase tracking-wider text-slate-600 mb-1.5">
+                        <label className="block text-[12px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
                           Phone / WhatsApp *
                         </label>
                         <input
@@ -564,7 +559,7 @@ export default function Careers() {
                         />
                       </div>
                       <div>
-                        <label className="block text-[12px] font-mono uppercase tracking-wider text-slate-600 mb-1.5">
+                        <label className="block text-[12px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
                           LinkedIn or CV Link
                         </label>
                         <input
@@ -578,7 +573,7 @@ export default function Careers() {
                     </div>
 
                     <div>
-                      <label className="block text-[12px] font-mono uppercase tracking-wider text-slate-600 mb-1.5">
+                      <label className="block text-[12px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
                         Brief Cover Note / Experience Summary
                       </label>
                       <textarea

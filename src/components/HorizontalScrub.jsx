@@ -48,10 +48,10 @@ export default function HorizontalScrub({ eyebrow, title, panels }) {
       <div className="h-screen flex flex-col justify-center pt-20 lg:pt-24 pb-6">
         <div className="max-w-[1280px] mx-auto px-6 w-full mb-6">
           <div className="flex items-center justify-between gap-4 flex-wrap mb-3">
-            <span className="inline-flex items-center gap-2.5 text-[12px] font-bold tracking-[0.16em] uppercase text-electric">
-              <span className="w-[26px] h-[2px] rounded bg-electric" />{eyebrow}
+            <span className="inline-flex items-center text-[12px] font-bold tracking-[0.16em] uppercase text-electric">
+              {eyebrow}
             </span>
-            <span className="inline-flex items-center gap-2 text-slate-400 font-mono text-[12px] tracking-wider uppercase bg-white/[0.05] border border-white/10 px-3 py-1 rounded-full">
+            <span className="inline-flex items-center gap-2 text-slate-400 text-[12px] font-medium tracking-wider uppercase bg-white/[0.05] border border-white/10 px-3 py-1 rounded-full">
               <span>Scroll to scrub</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-3.5 h-3.5 text-electric">
                 <path d="M5 12h14M12 5l7 7-7 7" />
@@ -67,7 +67,7 @@ export default function HorizontalScrub({ eyebrow, title, panels }) {
                 <img src={p.img} alt={p.title} className="hscrub-img w-[116%] max-w-none h-full object-cover -ml-[8%]" loading="lazy" />
               </div>
               <div className="p-7">
-                <span className="font-mono text-[12px] text-amber font-bold tracking-wider">{p.tag}</span>
+                <span className="text-[12px] text-amber font-bold tracking-wider uppercase">{p.tag}</span>
                 <h3 className="font-display font-bold text-[22px] text-white mt-2 mb-2">{p.title}</h3>
                 <p className="text-slate-400 text-[14.5px] leading-relaxed">{p.text}</p>
               </div>

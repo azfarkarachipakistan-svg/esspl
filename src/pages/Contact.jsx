@@ -17,7 +17,7 @@ const SERVICES = [
 const DEPTS = [
   { t: 'Sales & Quotes', d: 'New systems, site surveys, rental plans.', lines: [['phone', '+92 21 34330887', 'tel:+922134330887'], ['mail', CORP.emails.info, `mailto:${CORP.emails.info}`]] },
   { t: 'Device Registration & Support', d: 'Tracker activation, CCTV health, tickets.', lines: [['mail', CORP.emails.contact, `mailto:${CORP.emails.contact}`], ['phone', '0334-2011104', 'tel:+923342011104']] },
-  { t: '24/7 Emergency Dispatch', d: 'Theft, intrusion, fire panel events.', badge: '24/7', lines: [['phone', '0333-7498240', 'tel:+923337498240'], ['phone', '0334-2011104', 'tel:+923342011104'], ['phone', '0331-8916120', 'tel:+923318916120']] },
+  { t: '24/7 Emergency Dispatch', d: 'Theft, intrusion, fire panel events.', lines: [['phone', '0333-7498240', 'tel:+923337498240'], ['phone', '0334-2011104', 'tel:+923342011104'], ['phone', '0331-8916120', 'tel:+923318916120']] },
   { t: 'Careers', d: 'Field engineers, SOC operators, developers.', lines: [['mail', CORP.emails.jobs, `mailto:${CORP.emails.jobs}`]] },
 ]
 
@@ -77,7 +77,7 @@ function AuditForm() {
         <span className="w-[76px] h-[76px] rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-9 h-9">{I.check}</svg></span>
         <h3 className="font-display font-extrabold text-ink text-[24px] mb-3">Request received</h3>
         <p className="text-mute max-w-[460px] mx-auto">Your inquiry has been routed to our Karachi engineering team. Expected contact within <strong className="text-ink">2 operational hours</strong> on business days.</p>
-        <p className="font-mono text-mute text-[13px] mt-4">Ref: ESSPL-{Date.now().toString(36).toUpperCase()}</p>
+        <p className="text-mute text-[13px] mt-4 font-medium">Ref: ESSPL-{Date.now().toString(36).toUpperCase()}</p>
         <a href="tel:+922134330887" className="inline-flex mt-7 border border-line hover:border-electric hover:text-electric text-ink2 font-display font-bold px-6 py-3 rounded-[10px] transition-colors">Or call 021-34330887 now</a>
       </div>
     )
@@ -165,7 +165,7 @@ export default function Contact() {
       <PageHero
         image="./img/hero-facility.jpg" crumb="Contact & Dispatch"
         title="Talk to dispatch. Or engineering."
-        lede="Sales, device support and a 24/7 emergency line — routed to humans in Karachi, not a queue."
+        lede="Sales, device support and a 24/7 emergency line routed directly to engineers in Karachi, never an automated queue."
       />
 
       <section className="py-[80px]">
@@ -173,11 +173,10 @@ export default function Contact() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {DEPTS.map((d, i) => (
               <Reveal key={d.t} delay={i * 0.07} className="bg-white border border-line rounded-2xl p-7 shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] hover:-translate-y-1.5 hover:shadow-[0_18px_50px_-12px_rgba(15,23,42,0.16)] transition-all duration-300">
-                {d.badge && <span className="inline-block bg-red-50 text-red-600 text-[11px] font-bold uppercase tracking-wide px-3 py-1 rounded-full mb-3">{d.badge}</span>}
                 <h3 className="font-display font-bold text-ink text-[17px] mb-1.5">{d.t}</h3>
                 <p className="text-mute text-[13.5px] mb-4">{d.d}</p>
                 {d.lines.map(([icon, v, href]) => (
-                  <a key={v} href={href} className="flex items-center gap-2.5 font-mono text-[13.5px] font-semibold text-ink hover:text-electric py-1.5 transition-colors">
+                  <a key={v} href={href} className="flex items-center gap-2.5 font-display text-[14px] font-semibold text-ink hover:text-electric py-1.5 transition-colors tracking-tight">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4 text-electric">{icon === 'phone' ? I.phone : I.mail}</svg>{v}
                   </a>
                 ))}
@@ -194,7 +193,7 @@ export default function Contact() {
               <p className="text-ink2 text-[15px] mb-6">{CORP.address}</p>
               <div className="grid grid-cols-[150px_1fr] gap-y-3 text-[14.5px] mb-7">
                 <dt className="font-bold text-ink">Office hours</dt><dd className="m-0 text-ink2">Mon–Sat · 09:00–18:00 PKT</dd>
-                <dt className="font-bold text-ink">Dispatch</dt><dd className="m-0 text-ink2">24/7/365 — <span className="font-mono font-semibold">0333-7498240</span></dd>
+                <dt className="font-bold text-ink">Dispatch</dt><dd className="m-0 text-ink2">24/7/365 — <span className="font-display font-bold text-ink tracking-tight">0333-7498240</span></dd>
               </div>
               <div className="flex gap-3 flex-wrap">
                 <a href={CORP.whatsapp} target="_blank" rel="noopener" className="inline-flex items-center gap-2 bg-[#25D366] hover:brightness-95 text-white font-display font-bold px-6 py-3 rounded-[10px] transition-all">

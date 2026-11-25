@@ -29,11 +29,11 @@ export default function ESSTrackHome() {
       .then(d => {
         if (d.packages) setPackages(d.packages.filter(p => p.plan_type === 'rental').slice(0, 3))
       })
-      .catch(() => {})
+      .catch(() => { })
   }, [])
 
   return (
-    <div className="bg-white text-ink2 font-sans selection:bg-electric selection:text-white">
+    <div className="esstrack-theme bg-white text-ink2 font-sans selection:bg-electric selection:text-white">
       <PageHero
         video="./videos/fleet-tracker-highway.mp4"
         crumb="ESS-Track"
@@ -43,6 +43,17 @@ export default function ESSTrackHome() {
       />
 
       <ESSTrackSubNav />
+
+      {/* Banner 1: ESS-Track Fleet Tracking & Monitoring */}
+      <section className="w-full bg-black border-b border-line">
+        <div className="max-w-[1440px] mx-auto">
+          <img
+            src="./img/banner1.png"
+            alt="ESS Track — Fleet Tracking / Monitoring"
+            className="w-full h-auto block"
+          />
+        </div>
+      </section>
 
       {/* Overview Split with High-Res Imagery */}
       <section className="py-[90px] scroll-mt-24">
@@ -54,15 +65,24 @@ export default function ESSTrackHome() {
                 alt="ESSPL Telematics SOC"
                 className="rounded-[20px] shadow-[0_18px_50px_-12px_rgba(15,23,42,0.12)] aspect-[4/3]"
               />
-              {/* Overlay Telemetry Pill */}
-              <div className="absolute bottom-5 left-5 right-5 p-4 rounded-[14px] bg-white/95 backdrop-blur-md border border-line shadow-md flex items-center justify-between">
+              {/* Overlay Telemetry Pill / Portal Direct Link */}
+              <div className="absolute bottom-5 left-5 right-5 p-4 rounded-[14px] bg-white/95 backdrop-blur-md border border-line shadow-md flex items-center justify-between gap-3">
                 <div>
-                  <span className="text-[11px] font-mono text-mute uppercase font-bold">Central Control Room</span>
+                  <span className="text-[11px] text-slate-500 uppercase font-bold tracking-wide">Central Control Room</span>
                   <strong className="text-[14px] font-display text-ink block">Karachi Telematics Operations</strong>
                 </div>
-                <span className="text-[11px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded">
-                  24/7 LIVE
-                </span>
+                <a
+                  href="https://esstrack.esspl.com.pk/login"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[12.5px] font-display font-bold text-electric hover:text-white bg-sky-soft hover:bg-electric px-3.5 py-2 rounded-lg transition-all shadow-2xs shrink-0 cursor-pointer"
+                  title="Direct Login to ESS-Track Web Fleet Command"
+                >
+                  <span>Portal Login</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-3 h-3">
+                    <path d="M7 17L17 7M17 7H7M17 7V17" />
+                  </svg>
+                </a>
               </div>
             </div>
           </Reveal>
@@ -93,7 +113,7 @@ export default function ESSTrackHome() {
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   to="/ess-track/packages"
-                  className="inline-flex font-display font-bold px-7 py-3.5 rounded-[10px] bg-electric hover:bg-electric-dark text-white shadow-[0_8px_20px_-6px_rgba(29,78,216,.35)] transition-all hover:-translate-y-0.5 text-[14px]"
+                  className="inline-flex font-display font-bold px-7 py-3.5 rounded-[10px] bg-electric hover:bg-electric-dark text-white shadow-[0_8px_20px_-6px_rgba(212,105,22,0.35)] transition-all hover:-translate-y-0.5 text-[14px]"
                 >
                   View Packages & Pricing
                 </Link>
@@ -155,121 +175,132 @@ export default function ESSTrackHome() {
         </div>
       </section>
 
-      {/* Visual Mobile App Mockup Section */}
-      <section className="py-[90px] bg-white">
-        <div className="max-w-[1280px] mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <span className="inline-block text-[12px] font-bold tracking-[0.16em] uppercase text-electric">
-              Mobile App Experience
-            </span>
-            <h2 className="font-display font-extrabold tracking-[-0.02em] leading-[1.1] text-[clamp(1.8rem,3vw,2.5rem)] text-ink">
-              Direct telemetry & control from your pocket.
-            </h2>
-            <p className="text-mute text-[16px] leading-relaxed">
-              Available on iOS and Android, the ESS-Track mobile app gives owners and fleet dispatchers full commanding authority over their vehicles 24 hours a day.
-            </p>
+      {/* Banner 2: Network Security Monitoring */}
+      <section className="bg-white pt-12">
+        <div className="max-w-[1280px] mx-auto px-6">
+          <div className="max-w-[1040px] mx-auto rounded-[16px] overflow-hidden border border-line shadow-xs bg-white">
+            <img
+              src="./img/banner2.png"
+              alt="Network Security Monitoring"
+              className="w-full h-auto block"
+            />
+          </div>
+        </div>
+      </section>
 
-            <div className="space-y-3.5 pt-2">
-              <CheckItem>Live map tracking with 5-second coordinate refreshes</CheckItem>
-              <CheckItem>Emergency one-touch remote engine cutoff command</CheckItem>
-              <CheckItem>Custom geofence perimeter drawing with instant notification</CheckItem>
-              <CheckItem>Over-speeding audio alerts and trip logs with export</CheckItem>
+      {/* Visual Mobile App Mockup Section */}
+        <section className="py-[80px] bg-white">
+          <div className="max-w-[1280px] mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <span className="inline-block text-[12px] font-bold tracking-[0.16em] uppercase text-electric">
+                Mobile App Experience
+              </span>
+              <h2 className="font-display font-extrabold tracking-[-0.02em] leading-[1.1] text-[clamp(1.8rem,3vw,2.5rem)] text-ink">
+                Direct telemetry & control from your pocket.
+              </h2>
+              <p className="text-mute text-[16px] leading-relaxed">
+                Available on iOS and Android, the ESS-Track mobile app gives owners and fleet dispatchers full commanding authority over their vehicles 24 hours a day.
+              </p>
+
+              <div className="space-y-3.5 pt-2">
+                <CheckItem>Live map tracking with 5-second coordinate refreshes</CheckItem>
+                <CheckItem>Emergency one-touch remote engine cutoff command</CheckItem>
+                <CheckItem>Custom geofence perimeter drawing with instant notification</CheckItem>
+                <CheckItem>Over-speeding audio alerts and trip logs with export</CheckItem>
+              </div>
+
+              <div className="pt-4">
+                <Link
+                  to="/ess-track/packages"
+                  className="inline-flex font-display font-bold px-7 py-3.5 rounded-[10px] bg-electric hover:bg-electric-dark text-white text-[14px] shadow-sm"
+                >
+                  Choose a Package with Free Mobile App
+                </Link>
+              </div>
             </div>
 
-            <div className="pt-4">
+            <div className="lg:col-span-6 flex justify-center">
+              <div className="relative max-w-[340px] p-3 rounded-[36px] bg-slate-900 shadow-2xl border-4 border-slate-800">
+                <img
+                  src="./img/app-interface.png"
+                  alt="ESS-Track Mobile Application"
+                  className="w-full h-auto rounded-[28px] object-cover"
+                />
+                {/* Floating feature tag */}
+                <div className="absolute -bottom-4 -left-6 bg-white p-3.5 rounded-[14px] shadow-lg border border-line text-xs space-y-0.5">
+                  <span className="font-bold text-ink block font-display">Engine Cutoff Ready</span>
+                  <span className="text-emerald-700 text-[11.5px] font-semibold">Relay Online · Ready</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Featured Packages Strip */}
+        <section className="py-[90px] bg-paper border-t border-line">
+          <div className="max-w-[1280px] mx-auto px-6">
+            <SectionHead
+              eyebrow="Pricing"
+              title="Transparent packages. Zero hidden fees."
+              lede="Choose from starter tracking, European-standard gold plans, or comprehensive fleet packages."
+            />
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {packages.map((pkg) => (
+                <div
+                  key={pkg.id}
+                  className={`p-8 rounded-[16px] bg-white border flex flex-col justify-between transition-all shadow-xs hover:shadow-md ${pkg.popular ? 'border-electric ring-1 ring-electric/20' : 'border-line'
+                    }`}
+                >
+                  <div>
+                    <span className="inline-block text-[11px] font-bold text-mute uppercase tracking-wider mb-2">
+                      {pkg.popular ? 'Most Selected' : 'Rental Plan'}
+                    </span>
+                    <h3 className="font-display font-extrabold text-ink text-[20px]">{pkg.name}</h3>
+                    <div className="mt-3 flex items-baseline gap-1">
+                      <span className="text-[32px] font-extrabold text-ink font-display tracking-tight">{pkg.price}</span>
+                      <span className="text-[13px] text-mute">{pkg.unit || '/Total'}</span>
+                    </div>
+
+                    <div className="mt-6 pt-5 border-t border-line space-y-2.5">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-mute block">Includes</span>
+                      {pkg.features?.slice(0, 5).map((f, i) => (
+                        <div key={i} className="flex items-start gap-2 text-[13.5px] text-ink2">
+                          <CheckCircle2 size={15} className="text-emerald-600 shrink-0 mt-0.5" />
+                          <span>{f}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-8 pt-5 border-t border-line">
+                    <Link
+                      to="/ess-track/packages"
+                      className={`w-full py-3 rounded-[8px] font-display font-bold text-[13.5px] flex items-center justify-center gap-2 transition-colors ${pkg.popular
+                          ? 'bg-electric hover:bg-electric-dark text-white'
+                          : 'bg-paper hover:bg-slate-200 text-ink'
+                        }`}
+                    >
+                      <span>View Plan & Book</span>
+                      <ArrowRight size={14} />
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="text-center mt-12">
               <Link
                 to="/ess-track/packages"
-                className="inline-flex font-display font-bold px-7 py-3.5 rounded-[10px] bg-electric hover:bg-electric-dark text-white text-[14px] shadow-sm"
+                className="inline-flex font-display font-bold text-electric hover:underline text-[14px]"
               >
-                Choose a Package with Free Mobile App
+                Compare all 9 rental & device packages →
               </Link>
             </div>
           </div>
+        </section>
 
-          <div className="lg:col-span-6 flex justify-center">
-            <div className="relative max-w-[340px] p-3 rounded-[36px] bg-slate-900 shadow-2xl border-4 border-slate-800">
-              <img
-                src="./img/app-interface.png"
-                alt="ESS-Track Mobile Application"
-                className="w-full h-auto rounded-[28px] object-cover"
-              />
-              {/* Floating feature tag */}
-              <div className="absolute -bottom-4 -left-6 bg-white p-3.5 rounded-[14px] shadow-lg border border-line text-xs space-y-0.5">
-                <span className="font-bold text-ink block font-display">Engine Cutoff Ready</span>
-                <span className="text-emerald-600 font-mono text-[11px] font-semibold">● Relay Online</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Packages Strip */}
-      <section className="py-[90px] bg-paper border-t border-line">
-        <div className="max-w-[1280px] mx-auto px-6">
-          <SectionHead
-            eyebrow="Pricing"
-            title="Transparent packages. Zero hidden fees."
-            lede="Choose from starter tracking, European-standard gold plans, or comprehensive fleet packages."
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {packages.map((pkg) => (
-              <div
-                key={pkg.id}
-                className={`p-8 rounded-[16px] bg-white border flex flex-col justify-between transition-all shadow-xs hover:shadow-md ${
-                  pkg.popular ? 'border-electric ring-1 ring-electric/20' : 'border-line'
-                }`}
-              >
-                <div>
-                  <span className="inline-block text-[11px] font-bold text-mute uppercase tracking-wider mb-2">
-                    {pkg.popular ? 'Most Selected' : 'Rental Plan'}
-                  </span>
-                  <h3 className="font-display font-extrabold text-ink text-[20px]">{pkg.name}</h3>
-                  <div className="mt-3 flex items-baseline gap-1">
-                    <span className="text-[32px] font-extrabold text-ink font-mono">{pkg.price}</span>
-                    <span className="text-[13px] text-mute">{pkg.unit || '/Total'}</span>
-                  </div>
-
-                  <div className="mt-6 pt-5 border-t border-line space-y-2.5">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-mute block">Includes</span>
-                    {pkg.features?.slice(0, 5).map((f, i) => (
-                      <div key={i} className="flex items-start gap-2 text-[13.5px] text-ink2">
-                        <CheckCircle2 size={15} className="text-emerald-600 shrink-0 mt-0.5" />
-                        <span>{f}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-8 pt-5 border-t border-line">
-                  <Link
-                    to="/ess-track/packages"
-                    className={`w-full py-3 rounded-[8px] font-display font-bold text-[13.5px] flex items-center justify-center gap-2 transition-colors ${
-                      pkg.popular
-                        ? 'bg-electric hover:bg-electric-dark text-white'
-                        : 'bg-paper hover:bg-slate-200 text-ink'
-                    }`}
-                  >
-                    <span>View Plan & Book</span>
-                    <ArrowRight size={14} />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center mt-12">
-            <Link
-              to="/ess-track/packages"
-              className="inline-flex font-display font-bold text-electric hover:underline text-[14px]"
-            >
-              Compare all 9 rental & device packages →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <ESSTrackChatbot />
+        <ESSTrackChatbot />
     </div>
   )
 }

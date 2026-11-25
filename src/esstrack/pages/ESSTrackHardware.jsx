@@ -18,7 +18,7 @@ export default function ESSTrackHardware() {
   ]
 
   return (
-    <div className="bg-white text-ink2 font-sans selection:bg-electric selection:text-white">
+    <div className="esstrack-theme bg-white text-ink2 font-sans selection:bg-electric selection:text-white">
       <PageHero
         video="./videos/fleet-tracker-highway.mp4"
         crumb="Hardware Specifications"
@@ -35,7 +35,7 @@ export default function ESSTrackHardware() {
             <div className="rounded-[16px] bg-white border border-line overflow-hidden shadow-xs">
               <img src="./img/hero-video-poster.jpg" alt="Concealed Tracker Unit" className="w-full h-44 object-cover" />
               <div className="p-5">
-                <span className="text-[11px] font-mono font-bold text-electric uppercase">Sub-System 01</span>
+                <span className="text-[11px] font-display font-bold tracking-wider text-electric uppercase">Sub-System 01</span>
                 <h4 className="font-display font-bold text-ink text-[16px] mt-1">Concealed VTU Telematics Unit</h4>
                 <p className="text-[13px] text-mute mt-1.5 leading-relaxed">Multi-GNSS satellite receiver with internal non-volatile coordinate buffer.</p>
               </div>
@@ -44,7 +44,7 @@ export default function ESSTrackHardware() {
             <div className="rounded-[16px] bg-white border border-line overflow-hidden shadow-xs">
               <img src="./img/cctv-engineer.jpg" alt="Relay and Harness Installation" className="w-full h-44 object-cover" />
               <div className="p-5">
-                <span className="text-[11px] font-mono font-bold text-electric uppercase">Sub-System 02</span>
+                <span className="text-[11px] font-display font-bold tracking-wider text-electric uppercase">Sub-System 02</span>
                 <h4 className="font-display font-bold text-ink text-[16px] mt-1">40A Cutoff Starter Relay</h4>
                 <p className="text-[13px] text-mute mt-1.5 leading-relaxed">Opto-isolated solid-state cut-off mechanism that guarantees zero electrical feedback to car ECU.</p>
               </div>
@@ -53,7 +53,7 @@ export default function ESSTrackHardware() {
             <div className="rounded-[16px] bg-white border border-line overflow-hidden shadow-xs">
               <img src="./img/genset.jpg" alt="Multi-sensor telemetry" className="w-full h-44 object-cover" />
               <div className="p-5">
-                <span className="text-[11px] font-mono font-bold text-electric uppercase">Sub-System 03</span>
+                <span className="text-[11px] font-display font-bold tracking-wider text-electric uppercase">Sub-System 03</span>
                 <h4 className="font-display font-bold text-ink text-[16px] mt-1">External Sensor Telemetry Port</h4>
                 <p className="text-[13px] text-mute mt-1.5 leading-relaxed">Digital 1-wire port for cold-chain digital probes, cabin audio mic, or ultrasonic sensors.</p>
               </div>

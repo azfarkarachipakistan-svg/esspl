@@ -167,25 +167,22 @@ export default function ImageScrubSection() {
 
         {/* Top Minimal Status Header */}
         <div className="relative z-10 max-w-[1280px] mx-auto px-6 pt-8 w-full flex items-center justify-between">
-          <div className="flex items-center gap-2.5 bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-slate-300/90 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-electric animate-pulse" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-800 font-mono">
-              Enterprise IT & Software Engineering
-            </span>
-          </div>
+          <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-slate-800">
+            Enterprise IT & Software Engineering
+          </span>
 
-          <div className="flex items-center gap-3 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full border border-slate-300/90 shadow-sm">
-            <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-wider text-slate-600">
+          <div className="flex items-center gap-3">
+            <span className="hidden sm:inline text-[11px] font-semibold uppercase tracking-wider text-slate-600">
               Scroll progress
             </span>
-            <div className="w-24 h-[4px] bg-slate-300 rounded-full overflow-hidden">
+            <div className="w-24 h-[3px] bg-slate-300/80 rounded-full overflow-hidden">
               <div
                 ref={barRef}
                 className="h-full w-full bg-electric origin-left transition-transform duration-75"
                 style={{ transform: 'scaleX(0)' }}
               />
             </div>
-            <span className="font-mono text-[11px] font-bold text-slate-900 min-w-[28px] text-right">
+            <span className="text-[11px] font-bold text-slate-900 min-w-[28px] text-right">
               {progressVal}%
             </span>
           </div>
@@ -197,14 +194,14 @@ export default function ImageScrubSection() {
             ref={completedTextRef}
             className="max-w-[980px] mx-auto w-full px-4 flex flex-col items-center opacity-0 pointer-events-none"
           >
-            <span className="inline-block text-[11.5px] font-bold tracking-[0.18em] uppercase text-electric mb-3 font-mono bg-white/90 border border-slate-300/90 px-3.5 py-1 rounded-full shadow-xs">
+            <span className="inline-block text-[12px] font-bold tracking-[0.16em] uppercase text-electric mb-3">
               Enterprise IT & Software Engineering
             </span>
             <h2 className="font-display font-extrabold text-[clamp(2.1rem,4.2vw,3.5rem)] text-slate-950 tracking-tight leading-[1.08] mb-4">
               Connecting physical hardware to business software.
             </h2>
             <p className="text-slate-700 text-[clamp(15px,1.3vw,17px)] font-normal max-w-[700px] mx-auto leading-relaxed mb-8">
-              Turnkey IT operations, bespoke B2B client portals, and modular ERP systems—delivered by the same engineering practice that secures your facilities.
+              Turnkey IT operations, custom B2B client portals, and modular ERP systems, delivered by the same engineering practice that secures your facilities.
             </p>
 
             {/* 4 Minimalist Horizon Cards (Elevated Crisp White on Slate Grey) */}
@@ -219,7 +216,7 @@ export default function ImageScrubSection() {
                   key={num}
                   className="bg-white/95 backdrop-blur-md border border-slate-300/90 rounded-xl p-4 shadow-[0_4px_16px_-4px_rgba(15,23,42,0.08)] hover:shadow-lg hover:border-blue-400 transition-all group"
                 >
-                  <span className="font-mono text-[11px] text-electric font-bold block mb-1">{num}</span>
+                  <span className="font-display font-bold text-[15px] text-electric block mb-1 tracking-tight">{num}</span>
                   <div className="font-display font-bold text-slate-900 text-[14px] leading-snug group-hover:text-electric transition-colors">{title}</div>
                   <div className="text-[12px] text-slate-500 mt-0.5">{sub}</div>
                 </div>
@@ -249,14 +246,12 @@ export default function ImageScrubSection() {
         {/* Bottom Minimal Cue */}
         <div
           ref={bottomCueRef}
-          className="relative z-10 max-w-[1280px] mx-auto px-6 pb-6 w-full flex items-center justify-between text-[11.5px] font-mono text-slate-700"
+          className="relative z-10 max-w-[1280px] mx-auto px-6 pb-6 w-full flex items-center justify-between text-[12px] text-slate-700 font-semibold"
         >
-          <span className="bg-white/90 backdrop-blur-md px-3 py-1 rounded-full border border-slate-300/90 shadow-sm">
-            ESSPL Systems Integration Lab
-          </span>
-          <span className="flex items-center gap-1.5 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full border border-slate-300/90 shadow-sm">
-            <span>Scroll slowly to scrub</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 animate-bounce text-electric">
+          <span>ESSPL Systems Integration Lab</span>
+          <span className="flex items-center gap-1.5">
+            <span>Scroll to explore</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-electric">
               <path d="M12 5v14M5 12l7 7 7-7" />
             </svg>
           </span>

@@ -21,7 +21,7 @@ export default function ESSTrackStories() {
   }, [])
 
   return (
-    <div className="bg-white text-ink2 font-sans selection:bg-electric selection:text-white">
+    <div className="esstrack-theme bg-white text-ink2 font-sans selection:bg-electric selection:text-white">
       <PageHero
         video="./videos/fleet-tracker-highway.mp4"
         crumb="Case Studies"
@@ -48,21 +48,21 @@ export default function ESSTrackStories() {
             <div className="rounded-[16px] overflow-hidden border border-line shadow-xs">
               <img src="./img/fleet-highway.jpg" alt="Highway recovery" className="w-full h-40 object-cover" />
               <div className="p-4 bg-white">
-                <span className="text-[11px] font-mono text-emerald-700 font-bold block">CASE RECOVERED IN 28 MINS</span>
+                <span className="text-[11.5px] font-bold text-emerald-700 uppercase tracking-wide block">CASE RECOVERED IN 28 MINS</span>
                 <strong className="text-[13.5px] text-ink font-display block mt-0.5">Toyota Hilux • PECHS Block 6</strong>
               </div>
             </div>
             <div className="rounded-[16px] overflow-hidden border border-line shadow-xs">
               <img src="./img/genset.jpg" alt="Cold chain safeguard" className="w-full h-40 object-cover" />
               <div className="p-4 bg-white">
-                <span className="text-[11px] font-mono text-blue-700 font-bold block">PKR 12M MEDICINE SAFEGUARD</span>
+                <span className="text-[11.5px] font-bold text-electric uppercase tracking-wide block">PKR 12M MEDICINE SAFEGUARD</span>
                 <strong className="text-[13.5px] text-ink font-display block mt-0.5">Pharma Reefer • Sukkur Corridor</strong>
               </div>
             </div>
             <div className="rounded-[16px] overflow-hidden border border-line shadow-xs">
               <img src="./img/soc-wall.jpg" alt="Indus Highway incident" className="w-full h-40 object-cover" />
               <div className="p-4 bg-white">
-                <span className="text-[11px] font-mono text-purple-700 font-bold block">INTER-CITY HIJACK INTERCEPT</span>
+                <span className="text-[11.5px] font-bold text-electric-dark uppercase tracking-wide block">INTER-CITY HIJACK INTERCEPT</span>
                 <strong className="text-[13.5px] text-ink font-display block mt-0.5">Logistics Freight • Indus Highway</strong>
               </div>
             </div>
@@ -90,10 +90,7 @@ export default function ESSTrackStories() {
                       {story.content}
                     </p>
 
-                    <div className="pt-4 border-t border-line flex items-center justify-between">
-                      <span className="text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded font-bold uppercase">
-                        SOC Verified Resolution
-                      </span>
+                    <div className="pt-4 border-t border-line flex items-center justify-end">
                       <Link
                         to="/ess-track/packages"
                         className="font-display font-bold text-electric hover:underline text-[13.5px] inline-flex items-center gap-1"
